@@ -1,5 +1,6 @@
 "use client";
 
+import { clientErrorMessage } from "@/lib/client-error";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -58,7 +59,7 @@ export function TeamManager({
       setForm({ email: "", displayName: "" });
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     } finally {
       setBusy(false);
     }

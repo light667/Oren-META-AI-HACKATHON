@@ -8,7 +8,7 @@ export default async function BusinessPage() {
   const ctx = await getStaffContext();
   const supabase = await createClient();
 
-  const [{ data: info }, { data: zones }] = await Promise.all([
+  const [{ data: info }, { data: zones }, { data: businessRow }] = await Promise.all([
     supabase
       .from("business_info")
       .select("opening_hours, address, rules, free_text")
@@ -19,13 +19,8 @@ export default async function BusinessPage() {
       .select("id, neighborhood, fee_fcfa, is_active")
       .eq("business_id", ctx?.businessId ?? "")
       .order("neighborhood"),
+    supabase.from("businesses").select("config").eq("id", ctx?.businessId ?? "").maybeSingle(),
   ]);
-
-  const { data: businessRow } = await supabase
-    .from("businesses")
-    .select("config")
-    .eq("id", ctx?.businessId ?? "")
-    .maybeSingle();
   const config = (businessRow?.config as Record<string, unknown> | undefined) ?? {};
   const alertDelay =
     typeof config.alert_delay_minutes === "number" ? config.alert_delay_minutes : 3;

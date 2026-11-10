@@ -6,6 +6,10 @@ import { NextResponse, type NextRequest } from "next/server";
  * Les Server Components ne peuvent pas réécrire les cookies : sans ce
  * passage, un jeton d'accès expiré (1 h) déconnecterait le patron.
  * Aucune décision d'accès ici : la RLS et getStaffContext décident.
+ *
+ * getClaims vérifie la signature du jeton sur place (clés publiques en
+ * cache) et ne contacte Supabase que pour rafraîchir un jeton expiré :
+ * plus d'aller-retour réseau à chaque page.
  */
 export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -27,7 +31,7 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getUser().catch(() => null);
+  await supabase.auth.getClaims().catch(() => null);
   return response;
 }
 

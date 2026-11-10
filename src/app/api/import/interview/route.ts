@@ -6,6 +6,7 @@ import { createLlmProvider } from "@/providers/llm";
 import { z } from "zod";
 
 export const instant = false;
+export const maxDuration = 60;
 
 const bodySchema = z.object({
   questionId: z.enum(["hours", "zones", "address", "groupBookings", "rules"]),

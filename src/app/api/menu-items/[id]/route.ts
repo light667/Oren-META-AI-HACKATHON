@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { fr } from "@/i18n/fr";
 import { jsonError, requireOwner } from "@/lib/api";
+import { refreshPublicBusiness } from "@/lib/public-business";
 import { createClient } from "@/lib/supabase/server";
 import { menuItemSchema } from "@/lib/validation";
 
@@ -32,5 +33,6 @@ export async function PATCH(request: Request, { params }: Params) {
     .maybeSingle();
   if (error) return jsonError(500, fr.common.error);
   if (!data) return jsonError(404, fr.common.error);
+  refreshPublicBusiness(auth.ctx.business.slug);
   return NextResponse.json({ item: data });
 }

@@ -1,5 +1,8 @@
 import { z } from "zod";
 import { fr } from "@/i18n/fr";
+import "@/lib/zod-fr";
+
+export { validationMessage } from "@/lib/zod-fr";
 
 /**
  * Validation partagée client + serveur.
@@ -62,7 +65,7 @@ export const signupSchema = z.object({
 export const onboardingSchema = signupSchema.omit({ email: true });
 
 export const businessInfoSchema = z.object({
-  openingHours: z.record(z.string(), z.string().max(60)).default({}),
+  openingHours: z.record(z.string().max(30), z.string().trim().max(120)).default({}),
   address: z.string().trim().max(300).optional().nullable(),
   rules: z.string().trim().max(2000).optional().nullable(),
   freeText: z.string().trim().max(4000).optional().nullable(),

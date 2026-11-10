@@ -94,9 +94,11 @@ export async function extractMenuFromImage(
     .map((i) =>
       flagMenuItem(
         menuDraftItemSchema.parse({
-          name: i.nom.trim(),
-          description: i.description ?? null,
-          category: i.categorie?.trim() || "divers",
+          // Bornes des schémas métier : une lecture trop longue est
+          // coupée ici plutôt que de bloquer la publication plus tard.
+          name: i.nom.trim().slice(0, 120),
+          description: i.description?.trim().slice(0, 500) || null,
+          category: i.categorie?.trim().slice(0, 60) || "divers",
           // Un prix à 0 ou négatif « lu » n'est jamais conservé : incertain.
           priceFcfa: i.prixFcfa && i.prixFcfa > 0 ? Math.trunc(i.prixFcfa) : null,
           confidence: i.confiance ?? 0,
@@ -180,7 +182,7 @@ function mapInfo(raw: z.infer<typeof infoExtractionSchema>): {
     .filter((zone) => zone.quartier.trim().length > 0)
     .map((zone) =>
       zoneDraftSchema.parse({
-        neighborhood: zone.quartier.trim(),
+        neighborhood: zone.quartier.trim().slice(0, 120),
         feeFcfa:
           zone.fraisFcfa !== null && zone.fraisFcfa !== undefined && zone.fraisFcfa >= 0
             ? Math.trunc(zone.fraisFcfa)

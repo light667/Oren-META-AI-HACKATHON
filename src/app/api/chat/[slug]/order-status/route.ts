@@ -1,5 +1,6 @@
 import { createWebDeps, resolveBusinessBySlug } from "@/channels/web/server";
 import { fr } from "@/i18n/fr";
+import { actionRateLimitResponse } from "@/lib/rate-limit";
 
 export const instant = false;
 
@@ -23,6 +24,12 @@ export async function GET(request: Request, { params }: Params) {
   const deps = createWebDeps();
   const business = await resolveBusinessBySlug(deps, slug);
   if (!business) return Response.json({ error: fr.chat.notFoundBody }, { status: 404 });
+
+  const limited = actionRateLimitResponse(
+    { businessId: business.id, sessionId, request },
+    fr.chat,
+  );
+  if (limited) return limited;
 
   const session = await deps.store.getOrCreateSession(business.id, sessionId);
   const order = await deps.store.getOrder(business.id, orderId);

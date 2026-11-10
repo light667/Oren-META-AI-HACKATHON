@@ -1,5 +1,6 @@
 "use client";
 
+import { clientErrorMessage } from "@/lib/client-error";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -54,7 +55,7 @@ export function AssistantSettings({
       router.refresh();
     } catch (err) {
       setEnabled(!value);
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     }
   }
 
@@ -73,7 +74,7 @@ export function AssistantSettings({
       setSaved(true);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     } finally {
       setBusy(false);
     }

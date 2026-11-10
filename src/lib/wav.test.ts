@@ -22,12 +22,12 @@ describe("encodage WAV de l'enregistreur vocal", () => {
     expect(view.getInt16(46, true)).toBe(-0x8000);
   });
 
-  it("rééchantillonne 48 kHz vers 24 kHz en divisant la longueur par deux", () => {
+  it("rééchantillonne 48 kHz vers 24 kHz en moyennant chaque paire d'échantillons", () => {
     const input = new Float32Array([1, 2, 3, 4, 5, 6, 7, 8]);
     const result = downsample(input, 48000, 24000);
     expect(result).toHaveLength(4);
-    expect(result[0]).toBe(1);
-    expect(result[3]).toBe(7);
+    expect(result[0]).toBeCloseTo(1.5);
+    expect(result[3]).toBeCloseTo(7.5);
     expect(downsample(input, 24000, 24000)).toBe(input);
   });
 });

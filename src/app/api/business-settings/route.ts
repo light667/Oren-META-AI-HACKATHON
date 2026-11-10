@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { fr } from "@/i18n/fr";
 import { jsonError, requireOwner } from "@/lib/api";
+import { refreshPublicBusiness } from "@/lib/public-business";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { z } from "zod";
 
@@ -39,5 +40,6 @@ export async function PATCH(request: Request) {
     .update({ config })
     .eq("id", auth.ctx.businessId);
   if (error) return jsonError(500, fr.common.error);
+  refreshPublicBusiness(auth.ctx.business.slug);
   return NextResponse.json({ config });
 }

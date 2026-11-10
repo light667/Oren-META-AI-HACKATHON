@@ -1,5 +1,7 @@
 "use client";
 
+import { apiJson } from "@/lib/client-api";
+import { clientErrorMessage } from "@/lib/client-error";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -40,15 +42,7 @@ export interface ZoneData {
 const DAY_KEYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 
 async function api(path: string, method: string, body?: unknown): Promise<void> {
-  const response = await fetch(path, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  if (!response.ok) {
-    const data = (await response.json().catch(() => null)) as { error?: string } | null;
-    throw new Error(data?.error ?? "Une erreur est survenue.");
-  }
+  await apiJson(path, { method, body });
 }
 
 export function BusinessManager({
@@ -92,7 +86,7 @@ export function BusinessManager({
       setSaved(true);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     } finally {
       setBusy(false);
     }
@@ -120,7 +114,7 @@ export function BusinessManager({
       setZoneForm({ neighborhood: "", fee: "" });
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     } finally {
       setBusy(false);
     }
@@ -132,7 +126,7 @@ export function BusinessManager({
       await api(`/api/delivery-zones/${zone.id}`, "PATCH", { isActive: active });
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     }
   }
 
@@ -142,7 +136,7 @@ export function BusinessManager({
       await api(`/api/delivery-zones/${id}`, "DELETE");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     }
   }
 

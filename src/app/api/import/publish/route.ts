@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { fr } from "@/i18n/fr";
 import { jsonError, requireOwner } from "@/lib/api";
 import { restaurantDraftSchema } from "@/lib/import/draft";
+import { refreshPublicBusiness } from "@/lib/public-business";
 import { createClient } from "@/lib/supabase/server";
-import { deliveryZoneSchema, menuItemSchema } from "@/lib/validation";
+import { businessInfoSchema, deliveryZoneSchema, menuItemSchema } from "@/lib/validation";
 
 export const instant = false;
 
@@ -37,7 +38,13 @@ export async function POST(request: Request) {
       available: true,
     });
     if (!parsed.success) {
-      return jsonError(400, parsed.error.issues[0]?.message ?? fr.setup.publishError);
+      // Le patron doit savoir QUEL plat corriger.
+      return jsonError(
+        400,
+        fr.validation.itemPrefix
+          .replace("{name}", item.name.trim().slice(0, 40) || fr.menu.title)
+          .replace("{message}", parsed.error.issues[0]?.message ?? fr.setup.publishError),
+      );
     }
     items.push(parsed.data);
   }
@@ -49,7 +56,12 @@ export async function POST(request: Request) {
       isActive: true,
     });
     if (!parsed.success) {
-      return jsonError(400, parsed.error.issues[0]?.message ?? fr.setup.publishError);
+      return jsonError(
+        400,
+        fr.validation.itemPrefix
+          .replace("{name}", zone.neighborhood.trim().slice(0, 40) || fr.business.zonesTitle)
+          .replace("{message}", parsed.error.issues[0]?.message ?? fr.setup.publishError),
+      );
     }
     zones.push(parsed.data);
   }
@@ -87,18 +99,30 @@ export async function POST(request: Request) {
     ? `Réservations de groupe : ${draft.info.groupBookings}`
     : null;
   const freeText = [draft.info.freeText, groupLine].filter(Boolean).join("\n") || null;
+  // Mêmes bornes que la fiche « Mon entreprise » : sans cela, une fiche
+  // publiée ici ne pourrait plus être enregistrée là-bas.
+  const parsedInfo = businessInfoSchema.safeParse({
+    openingHours: draft.info.openingHours,
+    address: draft.info.address,
+    rules: draft.info.rules,
+    freeText,
+  });
+  if (!parsedInfo.success) {
+    return jsonError(400, parsedInfo.error.issues[0]?.message ?? fr.setup.publishError);
+  }
   const { error: infoError } = await supabase.from("business_info").upsert(
     {
       business_id: businessId,
-      opening_hours: draft.info.openingHours,
-      address: draft.info.address,
-      rules: draft.info.rules,
-      free_text: freeText,
+      opening_hours: parsedInfo.data.openingHours,
+      address: parsedInfo.data.address ?? null,
+      rules: parsedInfo.data.rules ?? null,
+      free_text: parsedInfo.data.freeText ?? null,
     },
     { onConflict: "business_id" },
   );
   if (infoError) return jsonError(500, fr.setup.publishError);
 
+  refreshPublicBusiness(auth.ctx.business.slug);
   return NextResponse.json({
     published: true,
     items: items.length,

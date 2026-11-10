@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { fr } from "@/i18n/fr";
 import { jsonError, requireOwner, requireStaff } from "@/lib/api";
+import { refreshPublicBusiness } from "@/lib/public-business";
 import { createClient } from "@/lib/supabase/server";
 import { menuItemSchema } from "@/lib/validation";
 
@@ -41,5 +42,6 @@ export async function POST(request: Request) {
     .select("id, name, description, price_fcfa, category, available")
     .single();
   if (error) return jsonError(500, fr.common.error);
+  refreshPublicBusiness(auth.ctx.business.slug);
   return NextResponse.json({ item: data }, { status: 201 });
 }

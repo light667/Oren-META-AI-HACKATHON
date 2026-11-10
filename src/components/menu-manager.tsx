@@ -1,5 +1,7 @@
 "use client";
 
+import { apiJson } from "@/lib/client-api";
+import { clientErrorMessage } from "@/lib/client-error";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -41,15 +43,7 @@ interface Draft {
 const emptyDraft: Draft = { name: "", description: "", category: "", price: "", available: true };
 
 async function api(path: string, method: string, body?: unknown): Promise<void> {
-  const response = await fetch(path, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  if (!response.ok) {
-    const data = (await response.json().catch(() => null)) as { error?: string } | null;
-    throw new Error(data?.error ?? "Une erreur est survenue.");
-  }
+  await apiJson(path, { method, body });
 }
 
 export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit: boolean }) {
@@ -121,7 +115,7 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
       setDialogOpen(false);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     } finally {
       setBusy(false);
     }
@@ -133,7 +127,7 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
       await api(`/api/menu-items/${item.id}`, "PATCH", { available });
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     }
   }
 

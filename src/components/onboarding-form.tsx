@@ -1,5 +1,6 @@
 "use client";
 
+import { clientErrorMessage } from "@/lib/client-error";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -47,7 +48,7 @@ export function OnboardingForm({ initial, invitedBusiness }: Props) {
       router.push("/app/menu");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
       setBusy(false);
     }
   }

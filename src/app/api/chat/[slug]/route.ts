@@ -5,6 +5,7 @@ import { fr } from "@/i18n/fr";
 import { chatRateLimiter, clientIp, rateLimitMessage } from "@/lib/rate-limit";
 
 export const instant = false;
+export const maxDuration = 120;
 
 const bodySchema = z.object({
   sessionId: z.string().trim().min(8).max(100),
@@ -83,7 +84,8 @@ export async function POST(request: Request, { params }: Params) {
     headers: {
       "Content-Type": "text/event-stream; charset=utf-8",
       "Cache-Control": "no-cache, no-transform",
-      Connection: "keep-alive",
+      // Désactive la mise en tampon des proxys : les morceaux partent tout de suite.
+      "X-Accel-Buffering": "no",
     },
   });
 }

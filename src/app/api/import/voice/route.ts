@@ -5,6 +5,7 @@ import { extractInfoFromTranscript } from "@/lib/import/extract";
 import { createLlmProvider } from "@/providers/llm";
 
 export const instant = false;
+export const maxDuration = 120;
 
 /**
  * Message vocal du patron : transcription (muse-voice-transcribe),
@@ -19,7 +20,8 @@ export async function POST(request: Request) {
   const form = await request.formData().catch(() => null);
   const file = form?.get("audio");
   if (!(file instanceof File)) return jsonError(400, fr.common.error);
-  if (file.size > 30_000_000) return jsonError(400, fr.common.error);
+  // 2 minutes en WAV 16 kHz mono = 3,8 Mo ; l'hébergeur coupe à 4,5 Mo.
+  if (file.size > 4_200_000) return jsonError(413, fr.setup.voiceTooLong);
 
   const llm = createLlmProvider();
   try {

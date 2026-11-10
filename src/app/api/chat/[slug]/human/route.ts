@@ -2,6 +2,7 @@ import { z } from "zod";
 import { requestWebHuman } from "@/channels/web";
 import { createWebDeps, resolveBusinessBySlug } from "@/channels/web/server";
 import { fr } from "@/i18n/fr";
+import { actionRateLimitResponse } from "@/lib/rate-limit";
 
 export const instant = false;
 
@@ -25,6 +26,12 @@ export async function POST(request: Request, { params }: Params) {
   if (!business) {
     return Response.json({ error: fr.chat.notFoundBody }, { status: 404 });
   }
+
+  const limited = actionRateLimitResponse(
+    { businessId: business.id, sessionId: parsed.data.sessionId, request },
+    fr.chat,
+  );
+  if (limited) return limited;
 
   await requestWebHuman(deps, {
     businessId: business.id,

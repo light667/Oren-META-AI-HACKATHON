@@ -1,5 +1,8 @@
 "use client";
 
+import { apiJson } from "@/lib/client-api";
+import { clientErrorMessage } from "@/lib/client-error";
+import { compressImage } from "@/lib/image";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -33,15 +36,8 @@ import {
 
 const DAY_KEYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 
-async function postJson(path: string, body: unknown): Promise<Record<string, unknown>> {
-  const response = await fetch(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const data = (await response.json().catch(() => null)) as Record<string, unknown> | null;
-  if (!response.ok) throw new Error((data?.error as string) ?? "Une erreur est survenue.");
-  return data ?? {};
+function postJson(path: string, body: unknown): Promise<Record<string, unknown>> {
+  return apiJson(path, { body, timeoutMs: 90_000 });
 }
 
 export function SetupWizard({ slug }: { slug: string }) {
@@ -60,10 +56,23 @@ export function SetupWizard({ slug }: { slug: string }) {
 
   function onPhoto(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
+    // Permet de re-choisir la même photo après une erreur.
+    event.target.value = "";
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => setPhotoUrl(String(reader.result));
-    reader.readAsDataURL(file);
+    setError(null);
+    setBusy("photo-prepare");
+    // Réduction dans le navigateur : envoi rapide, sous la limite de l'hébergeur.
+    compressImage(file)
+      .then((dataUrl) => setPhotoUrl(dataUrl))
+      .catch((err: unknown) => {
+        setPhotoUrl(null);
+        setError(
+          err instanceof Error && err.message === "image_too_large"
+            ? t.setup.photoTooLarge
+            : t.setup.photoUnreadable,
+        );
+      })
+      .finally(() => setBusy(null));
   }
 
   async function analyzePhoto() {
@@ -76,7 +85,7 @@ export function SetupWizard({ slug }: { slug: string }) {
       const uncertainties = (result.uncertainties as string[]) ?? [];
       setDraft((prev) => mergeDraft(prev, { items, uncertainties }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     } finally {
       setBusy(null);
     }
@@ -88,9 +97,7 @@ export function SetupWizard({ slug }: { slug: string }) {
     try {
       const form = new FormData();
       form.append("audio", blob, "voix.wav");
-      const response = await fetch("/api/import/voice", { method: "POST", body: form });
-      const data = (await response.json().catch(() => null)) as Record<string, unknown> | null;
-      if (!response.ok) throw new Error((data?.error as string) ?? t.common.error);
+      const data = await apiJson("/api/import/voice", { form, timeoutMs: 120_000 });
       setTranscript(String(data?.transcript ?? ""));
       setDraft((prev) =>
         mergeDraft(prev, {
@@ -100,7 +107,7 @@ export function SetupWizard({ slug }: { slug: string }) {
         }),
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     } finally {
       setBusy(null);
     }
@@ -125,7 +132,7 @@ export function SetupWizard({ slug }: { slug: string }) {
       );
       setAnswers((prev) => ({ ...prev, [currentQuestion]: "" }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     } finally {
       setBusy(null);
     }
@@ -138,7 +145,7 @@ export function SetupWizard({ slug }: { slug: string }) {
       await postJson("/api/import/publish", draft);
       setPublished(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.setup.publishError);
+      setError(clientErrorMessage(err, t, t.setup.publishError));
     } finally {
       setBusy(null);
     }
@@ -251,7 +258,6 @@ export function SetupWizard({ slug }: { slug: string }) {
               <input
                 type="file"
                 accept="image/*"
-                capture="environment"
                 onChange={onPhoto}
                 className="sr-only"
                 aria-label={t.setup.photoButton}
@@ -365,6 +371,7 @@ export function SetupWizard({ slug }: { slug: string }) {
                 value={answers[currentQuestion] ?? ""}
                 onChange={(e) => setAnswers((prev) => ({ ...prev, [currentQuestion]: e.target.value }))}
                 placeholder={t.setup.answerPlaceholder}
+                maxLength={2000}
                 className="h-10 rounded-xl text-xs"
               />
               <Button
@@ -420,6 +427,7 @@ export function SetupWizard({ slug }: { slug: string }) {
                       value={item.name}
                       onChange={(e) => updateItem(index, { name: e.target.value })}
                       placeholder="Nom du plat"
+                      maxLength={120}
                       className="h-9 font-bold text-sm"
                     />
                     {item.uncertain && (
@@ -435,6 +443,7 @@ export function SetupWizard({ slug }: { slug: string }) {
                       value={item.category}
                       onChange={(e) => updateItem(index, { category: e.target.value })}
                       placeholder="Catégorie"
+                      maxLength={60}
                       className="h-9 text-xs"
                     />
                     <Input
@@ -457,6 +466,7 @@ export function SetupWizard({ slug }: { slug: string }) {
                       value={item.description ?? ""}
                       onChange={(e) => updateItem(index, { description: e.target.value || null })}
                       placeholder="Description des ingrédients"
+                      maxLength={500}
                       className="h-9 text-xs flex-1"
                     />
                     <Button

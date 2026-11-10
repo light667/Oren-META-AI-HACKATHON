@@ -9,8 +9,14 @@ export function downsample(samples: Float32Array, fromRate: number, toRate: numb
   const ratio = fromRate / toRate;
   const length = Math.floor(samples.length / ratio);
   const result = new Float32Array(length);
+  // Moyenne de chaque fenêtre (et non un échantillon sur N) : évite le
+  // repliement qui rend la voix métallique et gêne la transcription.
   for (let i = 0; i < length; i += 1) {
-    result[i] = samples[Math.floor(i * ratio)];
+    const start = Math.floor(i * ratio);
+    const end = Math.min(samples.length, Math.max(start + 1, Math.floor((i + 1) * ratio)));
+    let sum = 0;
+    for (let j = start; j < end; j += 1) sum += samples[j];
+    result[i] = sum / (end - start);
   }
   return result;
 }

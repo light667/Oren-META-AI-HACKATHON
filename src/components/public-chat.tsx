@@ -1,5 +1,6 @@
 "use client";
 
+import { clientErrorMessage } from "@/lib/client-error";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -51,6 +52,8 @@ interface Props {
   menuItems: PublicMenuItem[];
   isOpen: boolean;
   todayHours: string | null;
+  openingHours?: Record<string, string>;
+  timezone?: string;
 }
 
 const TRACKING_STEPS = ["confirmed", "accepted", "preparing", "ready", "delivered"] as const;
@@ -226,7 +229,7 @@ export function PublicChat({
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
+      setError(clientErrorMessage(err, t, t.common.error));
     } finally {
       setSending(false);
     }
@@ -276,7 +279,7 @@ export function PublicChat({
       setPending(null);
       setCart({});
     } catch (err) {
-      setConfirmError(err instanceof Error ? err.message : t.common.error);
+      setConfirmError(clientErrorMessage(err, t, t.common.error));
     } finally {
       setConfirmBusy(false);
     }

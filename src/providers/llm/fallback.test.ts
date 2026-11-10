@@ -32,6 +32,10 @@ function stub(name: string, failChat?: boolean, failTranscribe?: boolean): LlmPr
   };
 }
 
+import { resetLlmCooldowns } from "./fallback";
+import { beforeEach as resetEach } from "vitest";
+resetEach(() => resetLlmCooldowns());
+
 describe("FallbackLlmProvider", () => {
   it("bascule sur le suivant quand le premier est en quota (429)", async () => {
     const chain = new FallbackLlmProvider([stub("meta", true), stub("mistral"), stub("gemini")]);

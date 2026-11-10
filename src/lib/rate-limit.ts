@@ -135,3 +135,32 @@ export function rateLimitMessage(
   if (reason === "ip") return texts.rateLimitedIp;
   return texts.rateLimitedBusiness;
 }
+
+/**
+ * Limiteur des actions publiques SANS appel au modèle (confirmation,
+ * passage à un humain, suivi de commande) : elles écrivent en base ou
+ * l'interrogent, donc un script qui les martèle coûte quand même.
+ * Le suivi de commande interroge toutes les 4 s (15 par minute).
+ */
+export const actionRateLimiter = createChatRateLimiter({
+  perMinuteSession: 40,
+  perMinuteIp: 120,
+  perDayBusiness: 20_000,
+});
+
+/** Réponse 429 prête à renvoyer, ou null si l'action est autorisée. */
+export function actionRateLimitResponse(
+  input: { businessId: string; sessionId: string; request: Request },
+  texts: { rateLimitedSession: string; rateLimitedIp: string; rateLimitedBusiness: string },
+): Response | null {
+  const verdict = actionRateLimiter.check({
+    businessId: input.businessId,
+    sessionId: input.sessionId,
+    ip: clientIp(input.request),
+  });
+  if (verdict.allowed || !verdict.reason) return null;
+  return Response.json(
+    { error: rateLimitMessage(verdict.reason, texts) },
+    { status: 429, headers: { "Retry-After": String(verdict.retryAfterSeconds ?? 60) } },
+  );
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { clientErrorMessage } from "@/lib/client-error";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -158,7 +159,7 @@ export function OrdersBoard({
           current.map((o) => (o.id === order.id ? { ...o, status } : o)),
         );
       } catch (err) {
-        setError(err instanceof Error ? err.message : t.orders.transitionRefused);
+        setError(clientErrorMessage(err, t, t.orders.transitionRefused));
       }
     },
     [t],

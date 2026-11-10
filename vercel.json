@@ -5,5 +5,8 @@
       "path": "/api/cron/order-alerts",
       "schedule": "0 12 * * *"
     }
+  ],
+  "regions": [
+    "cdg1"
   ]
 }

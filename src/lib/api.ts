@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { fr } from "@/i18n/fr";
+import "@/lib/zod-fr";
 import { getStaffContext, type StaffContext } from "@/lib/server-context";
 
 export function jsonError(status: number, error: string): NextResponse {

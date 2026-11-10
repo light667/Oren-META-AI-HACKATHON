@@ -15,20 +15,22 @@ export default async function ConversationPage({
   const ctx = await getStaffContext();
   const supabase = await createClient();
 
-  const { data: conversation } = await supabase
-    .from("conversations")
-    .select("id, assistant_paused, status")
-    .eq("id", id)
-    .eq("business_id", ctx?.businessId ?? "")
-    .maybeSingle();
+  const [{ data: conversation }, { data: messages }] = await Promise.all([
+    supabase
+      .from("conversations")
+      .select("id, assistant_paused, status")
+      .eq("id", id)
+      .eq("business_id", ctx?.businessId ?? "")
+      .maybeSingle(),
+    supabase
+      .from("messages")
+      .select("id, sender_role, content, created_at")
+      .eq("conversation_id", id)
+      .eq("business_id", ctx?.businessId ?? "")
+      .order("created_at", { ascending: true })
+      .limit(200),
+  ]);
   if (!conversation) notFound();
-
-  const { data: messages } = await supabase
-    .from("messages")
-    .select("id, sender_role, content, created_at")
-    .eq("conversation_id", id)
-    .order("created_at", { ascending: true })
-    .limit(200);
 
   return (
     <div className="space-y-4">
