@@ -1,11 +1,10 @@
 /**
  * Chaîne de repli entre fournisseurs LLM.
- * Ordre par défaut : Meta (principal, requis hackathon) → Mistral →
- * Gemini. Si un fournisseur échoue (clé absente/épuisée, quota 402/429,
+ * Ordre par défaut : Mistral (principal) → Gemini → Meta. Si un fournisseur échoue (clé absente/épuisée, quota 402/429,
  * 401, 5xx, réseau) ou n'est pas adapté à la tâche (ex. Meta refuse
  * un audio non-WAV, ou un tool_choice forcé), le suivant prend le
  * relais pour le même appel. Échec seulement si tous échouent.
- * Ordre réglable : LLM_PROVIDER_ORDER=meta,mistral,gemini
+ * Ordre réglable : LLM_PROVIDER_ORDER=mistral,gemini,meta
  *
  * Mise à l'écart temporaire : un fournisseur dont le COMPTE est en
  * défaut (clé refusée, facturation, quota) échouera de la même façon

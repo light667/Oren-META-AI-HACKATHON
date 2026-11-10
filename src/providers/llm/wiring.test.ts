@@ -35,7 +35,7 @@ describe("Relais LLM branché partout", () => {
     vi.stubEnv("LLM_PROVIDER_ORDER", "");
     const llm = createLlmProvider();
     expect(llm).toBeInstanceOf(FallbackLlmProvider);
-    expect(llm.name).toBe("fallback:meta-model-api>mistral>gemini");
+    expect(llm.name).toBe("fallback:mistral>gemini>meta-model-api");
   });
 });
 

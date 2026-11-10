@@ -11,7 +11,7 @@ import { MetaLlmProvider } from "./meta";
 import { MistralLlmProvider } from "./mistral";
 import type { LlmProvider } from "./types";
 
-const KNOWN = ["meta", "mistral", "gemini"] as const;
+const KNOWN = ["mistral", "gemini", "meta"] as const;
 type ProviderName = (typeof KNOWN)[number];
 
 function envHas(...names: string[]): boolean {
@@ -20,9 +20,9 @@ function envHas(...names: string[]): boolean {
 
 /**
  * Fournisseurs configurés (clé présente), dans l'ordre demandé par
- * LLM_PROVIDER_ORDER (défaut meta,mistral,gemini). Meta reste le
- * fournisseur principal du hackathon ; Mistral puis Gemini ne servent
- * que de relais si Meta échoue ou n'est pas adapté à l'appel.
+ * LLM_PROVIDER_ORDER (défaut mistral,gemini,meta). Mistral est le
+ * fournisseur principal ; Gemini puis Meta ne servent que de relais si
+ * Mistral échoue ou n'est pas adapté à l'appel.
  */
 export function resolveLlmProviders(): LlmProvider[] {
   const order = (process.env.LLM_PROVIDER_ORDER ?? KNOWN.join(","))

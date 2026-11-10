@@ -13,7 +13,7 @@ Deux horizons, **un seul dépôt** :
 ### Règles du hackathon (à respecter dans tout le code et le dépôt)
 - Tout le code est écrit pendant l'événement (à partir du 26 octobre 2026). Aucun code copié d'un projet antérieur (notamment Pulse AI).
 - Le dépôt est public. Aucun secret dedans (`.env*` dans `.gitignore`, `.env.example` fourni).
-- Le projet doit utiliser les modèles Meta via la Meta Model API (Muse Spark, Muse Voice Transcribe, etc.).
+- Le projet est désormais un déploiement réel (plus un hackathon) : le fournisseur de modèles principal est **Mistral** ; Gemini puis Meta (Meta Model API) servent de relais (`LLM_PROVIDER_ORDER=mistral,gemini,meta`).
 - Commits fréquents et lisibles : l'historique doit prouver ce qui a été fait pendant l'événement.
 - Pas de conseil médical, rien de politique.
 
@@ -29,7 +29,7 @@ Deux horizons, **un seul dépôt** :
 - **Registre d'outils par capacité.** Chaque capacité déclare ses outils (schéma Zod, lecture ou écriture, confirmation requise). L'assistant ne reçoit que les outils des capacités activées pour l'entreprise. Ajouter un métier = ajouter une configuration, pas réécrire le cœur.
 - **Cœur indépendant des canaux.** `core/handleMessage` ne connaît aucun canal. Un canal est un **adaptateur** (entrée : convertit le message en format commun ; sortie : met la réponse au format du canal). Seul l'adaptateur `web` est écrit maintenant ; Telegram et WhatsApp viendront ensuite sans toucher au cœur.
 - **Modules remplaçables** (interface + version factice ou simple maintenant) :
-  - `LlmProvider` : Meta Model API.
+  - `LlmProvider` : Mistral en premier, relais Gemini puis Meta Model API.
   - `PaymentProvider` : « paiement à la livraison / sur place » et un faux fournisseur de test. Mobile Money plus tard.
   - `NotificationProvider` : temps réel dans l'espace patron, notification du navigateur, e-mail. Telegram plus tard.
   - `SmsProvider` : interface seulement, non implémentée.
@@ -53,7 +53,7 @@ docs/                    notes, API_NOTES.md, QUESTIONS.md
 
 - **Interface :** Next.js (App Router, TypeScript), Tailwind CSS, shadcn/ui. Style sobre et moderne, mobile d'abord, mode sombre, une seule police (Inter), états de chargement et d'erreur soignés, animations légères.
 - **Données :** Supabase (PostgreSQL, Row Level Security, Realtime, Auth par lien e-mail pour le patron, Storage).
-- **Modèles :** Meta Model API, uniquement via `src/providers/llm`.
+- **Modèles :** Mistral (principal), Gemini et Meta en relais, uniquement via `src/providers/llm`.
 - **Tests :** Vitest. **Validation :** Zod. **Déploiement :** Vercel.
 - Pas de base vectorielle : le catalogue d'un restaurant tient dans le contexte du modèle.
 
