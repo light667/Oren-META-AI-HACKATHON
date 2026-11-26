@@ -9,7 +9,7 @@ Chaleureux, fiable, local. Un commerçant de Lomé doit comprendre le produit en
 ## Identité
 
 - **Nom :** Oren, lu depuis `NEXT_PUBLIC_PRODUCT_NAME`, jamais écrit en dur.
-- **Logo :** le mot « oren » en minuscules, police de titre, précédé d'un petit symbole : une bulle de dialogue arrondie avec un point orange. Simple, en SVG, qui fonctionne en une couleur.
+- **Logo :** Oren, la mascotte : la tête du petit agent (antenne, cadre turquoise, écran, deux yeux, un sourire), suivie du nom. Une seule source : `src/components/logo.tsx` (une couleur pour l'app, en couleurs pour la vitrine et le favicon). Le robot 3D de la vitrine a la même tête. Icônes régénérées par `npx tsx scripts/brand-icons.ts`.
 - **Couleurs** (à définir comme variables CSS, avec version sombre) :
 
 | Rôle | Clair | Sombre |

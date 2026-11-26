@@ -17,7 +17,7 @@ function Wordmark() {
   const { t } = useI18n();
   return (
     <>
-      <LogoMark className="h-5 w-auto text-[var(--l-accent)]" />
+      <LogoMark colored className="h-7 w-7" />
       <span>{t.app.title}</span>
     </>
   );
@@ -40,7 +40,7 @@ export function PublicHeader() {
           {t.landing.loginLink}
         </Link>
         <Link className="ln-pill" href="/inscription">
-          {t.landing.createAssistant}
+          {t.landing.createAgent}
         </Link>
       </nav>
     </header>
