@@ -177,29 +177,6 @@ h1, h2, h3, h4 {
   font-family: var(--font-heading);
 }
 
-/* Styles et effets American Startup / YC Modern */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
-}
-
-.dark .glass-panel {
-  background: rgba(26, 24, 22, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
-}
-
-.glow-orange {
-  box-shadow: 0 0 35px -5px rgba(249, 115, 22, 0.35);
-}
-
-.glow-orange-sm {
-  box-shadow: 0 0 15px -3px rgba(249, 115, 22, 0.25);
-}
-
 /* Apparition douce des messages et cartes (DESIGN.md : 150-250 ms) */
 @keyframes oren-rise {
   from {
@@ -258,11 +235,6 @@ h1, h2, h3, h4 {
   animation: oren-bounce 1.2s infinite ease-in-out;
 }
 
-.gradient-text-green,
-.text-gradient-brand {
-  color: var(--brand);
-}
-
 /* Grille fine de fond (scène du héros) */
 .bg-grid {
   background-image:
@@ -271,64 +243,9 @@ h1, h2, h3, h4 {
   background-size: 44px 44px;
 }
 
-/* Bordure dégradée (cadre de la démo) */
-.frame-gradient {
-  position: relative;
-  isolation: isolate;
-}
-.frame-gradient::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--brand) 70%, transparent),
-    color-mix(in oklab, var(--foreground) 10%, transparent) 40%,
-    color-mix(in oklab, var(--brand) 35%, transparent)
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: -1;
-}
-
-@keyframes oren-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.animate-float {
-  animation: oren-float 6s ease-in-out infinite;
-}
-.animate-float-delayed {
-  animation: oren-float 7s ease-in-out 1.2s infinite;
-}
-
-@keyframes oren-fade-up {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-up {
-  animation: oren-fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes oren-pulse-ring {
-  0% { transform: scale(0.9); opacity: 0.7; }
-  100% { transform: scale(1.8); opacity: 0; }
-}
-.animate-pulse-ring {
-  animation: oren-pulse-ring 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .oren-rise,
-  .oren-typing-dot,
-  .animate-float,
-  .animate-float-delayed,
-  .animate-fade-up,
-  .animate-pulse-ring {
+  .oren-typing-dot {
     animation: none !important;
   }
   html {
@@ -353,25 +270,4 @@ h1, h2, h3, h4 {
 .hover-press:active {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 var(--ink);
-}
-
-/* Apparition au défilement (composant <Reveal>) */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
