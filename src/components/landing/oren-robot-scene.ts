@@ -11,7 +11,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { QUOTE_FROM, cameraPose, clamp, easeToward } from "./robot-math";
+import { FOV, QUOTE_FROM, cameraPose, clamp, easeToward } from "./robot-math";
 
 export type OrenScene = {
   /** Progression du défilement, 0..2 (une unité par section). */
@@ -229,7 +229,7 @@ export function createOrenScene(canvas: HTMLCanvasElement, options: { reducedMot
   // Intensité de l'environnement (propriété des matériaux en r160)
   const ENV_INTENSITY = 0.9;
 
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
 
   // Lumières
   scene.add(new THREE.HemisphereLight("#fff6ee", "#d9d2c8", 0.7));
@@ -412,7 +412,7 @@ export function createOrenScene(canvas: HTMLCanvasElement, options: { reducedMot
     pointer.x = easeToward(pointer.x, pointer.tx, 0.06, 0.0001);
     pointer.y = easeToward(pointer.y, pointer.ty, 0.06, 0.0001);
 
-    const pose = cameraPose(scroll, width < 900);
+    const pose = cameraPose(scroll, width < 900, width / Math.max(height, 1));
     camera.position.set(pose.cameraX + pointer.x * 0.25, pose.cameraY - pointer.y * 0.1, pose.cameraZ);
     lookAt.set(pose.cameraX, pose.lookY, 0);
     camera.lookAt(lookAt);

@@ -21,10 +21,10 @@ function expectPose(actual: Pose, expected: Pose) {
 
 describe("vitrine : Oren en 3D", () => {
   it("montre Oren en pied à l'accueil, puis la tête en gros plan", () => {
-    expectPose(cameraPose(0, false), INTRO_POSE);
-    expectPose(cameraPose(1, false), CLOSE_POSE);
+    expectPose(cameraPose(0, true), { ...INTRO_POSE, cameraZ: INTRO_POSE.cameraZ * 1.25 });
+    expectPose(cameraPose(1, true), { ...CLOSE_POSE, cameraZ: CLOSE_POSE.cameraZ * 1.25 });
     // Troisième écran : même cadrage, seul le visage change (guillemet).
-    expectPose(cameraPose(2, false), CLOSE_POSE);
+    expectPose(cameraPose(2, true), cameraPose(1, true));
     expect(QUOTE_FROM).toBeGreaterThan(1);
     expect(QUOTE_FROM).toBeLessThan(2);
   });
@@ -37,6 +37,21 @@ describe("vitrine : Oren en 3D", () => {
       previous = z;
     }
     expect(easeInOutCubic(0.5)).toBeCloseTo(0.5);
+  });
+
+  it("garde Oren à droite du texte, quel que soit le format", () => {
+    for (const aspect of [1.2, 16 / 9, 2.4]) {
+      for (const scroll of [0, 1]) {
+        const pose = cameraPose(scroll, false, aspect);
+        const visibleWidth = 2 * Math.tan((15 * Math.PI) / 180) * pose.cameraZ * aspect;
+        // Centre d'Oren en part de la largeur de l'écran (0 = bord gauche).
+        const center = 0.5 - pose.cameraX / visibleWidth;
+        expect(center).toBeGreaterThanOrEqual(0.63);
+        expect(center).toBeLessThanOrEqual(0.69);
+        // La tête (1,5 unité de large) ne dépasse jamais 30 % de la largeur.
+        expect(1.5 / visibleWidth).toBeLessThanOrEqual(0.3);
+      }
+    }
   });
 
   it("garde Oren entier et centré sur petit écran", () => {
@@ -63,8 +78,10 @@ describe("vitrine : Oren en 3D", () => {
   it("a les mêmes textes en français et en anglais", () => {
     expect(fr.landing.sections).toHaveLength(3);
     expect(Object.keys(en.landing).sort()).toEqual(Object.keys(fr.landing).sort());
-    expect(en.landing.intro.prompts).toHaveLength(fr.landing.intro.prompts.length);
-    expect(en.landing.actions.steps).toHaveLength(fr.landing.actions.steps.length);
+    // Un écran = une petite ligne, un titre (sur deux lignes au plus), une phrase. Rien d'autre.
+    for (const screen of [fr.landing.intro, fr.landing.actions, en.landing.intro, en.landing.actions]) {
+      expect(Object.keys(screen).sort()).toEqual(["body", "eyebrow", "titleA", "titleB"]);
+    }
     expect(en.landing.promises.items).toHaveLength(fr.landing.promises.items.length);
   });
 

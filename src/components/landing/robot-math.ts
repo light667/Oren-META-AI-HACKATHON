@@ -20,7 +20,11 @@ export function easeInOutCubic(t: number) {
 }
 
 export type Pose = {
-  /** Décalage latéral de la caméra : Oren apparaît à droite du texte. */
+  /**
+   * Décalage latéral de la caméra (unités 3D). Calculé par cameraPose à
+   * partir de SHIFT pour qu'Oren reste à droite du texte quel que soit le
+   * format de l'écran.
+   */
   cameraX: number;
   cameraZ: number;
   cameraY: number;
@@ -33,7 +37,7 @@ export type Pose = {
 
 /** Accueil : Oren en pied sur son socle, la tête penchée vers le texte. */
 export const INTRO_POSE: Pose = {
-  cameraX: -1.25,
+  cameraX: 0,
   cameraZ: 11.6,
   cameraY: 1.1,
   lookY: 0.55,
@@ -45,7 +49,7 @@ export const INTRO_POSE: Pose = {
 
 /** Ce qu'il fait : gros plan sur la tête. Ses promesses : même cadrage. */
 export const CLOSE_POSE: Pose = {
-  cameraX: -0.55,
+  cameraX: 0,
   cameraZ: 6.9,
   cameraY: 1.95,
   lookY: 1.72,
@@ -55,11 +59,20 @@ export const CLOSE_POSE: Pose = {
   headRoll: 0,
 };
 
+/** Position d'Oren sur grand écran : part de la largeur visible à droite du centre. */
+export const SHIFT = { intro: 0.14, close: 0.18 };
+
+/** Champ vertical de la caméra (degrés). */
+export const FOV = 30;
+
 /** Seuil de défilement où l'écran d'Oren affiche un guillemet. */
 export const QUOTE_FROM = 1.55;
 
-/** Pose de la caméra et d'Oren pour une progression 0..2 (une unité par section). */
-export function cameraPose(scroll: number, narrow: boolean): Pose {
+/**
+ * Pose de la caméra et d'Oren pour une progression 0..2 (une unité par
+ * section). `aspect` = largeur / hauteur de la fenêtre.
+ */
+export function cameraPose(scroll: number, narrow: boolean, aspect = 16 / 9): Pose {
   const t = easeInOutCubic(clamp(scroll, 0, 1));
   const pose = {} as Pose;
   for (const key of Object.keys(INTRO_POSE) as (keyof Pose)[]) {
@@ -67,9 +80,15 @@ export function cameraPose(scroll: number, narrow: boolean): Pose {
   }
   // Petits écrans : Oren au centre, et on recule pour le garder entier.
   if (narrow) {
-    pose.cameraX = 0;
     pose.cameraZ *= 1.25;
+    return pose;
   }
+  // Grand écran presque carré : on recule pour que la tête ne mange pas le texte.
+  pose.cameraZ *= clamp(1.55 / aspect, 1, 1.5);
+  // Puis on décale la caméra d'une part fixe de la largeur visible.
+  const visibleWidth = 2 * Math.tan(((FOV / 2) * Math.PI) / 180) * pose.cameraZ * aspect;
+  const shift = SHIFT.intro + (SHIFT.close - SHIFT.intro) * t;
+  pose.cameraX = -shift * visibleWidth;
   return pose;
 }
 

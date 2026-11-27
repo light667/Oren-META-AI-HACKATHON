@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { PublicFooter, PublicHeader } from "@/components/public-chrome";
-import { ActionsStrip, Promises, TypingPrompt } from "@/components/landing/landing-parts";
+import { Promises } from "@/components/landing/landing-parts";
 import { activeSection } from "@/components/landing/robot-math";
 import { useI18n } from "@/i18n/context";
 import "@/components/landing/landing.css";
@@ -83,15 +83,12 @@ export default function Home() {
       </nav>
 
       <main className="ln-main">
-        {/* 1. Oren */}
-        <section id={SECTION_IDS[0]} className="ln-section ln-intro is-in" aria-labelledby="ln-intro-title">
-          <div className="rv">
-            <TypingPrompt label={L.intro.chatLabel} prompts={L.intro.prompts} />
-          </div>
+        {/* 1. Oren : un titre, une phrase, un bouton */}
+        <section id={SECTION_IDS[0]} className="ln-section is-in" aria-labelledby="ln-intro-title">
           <div className="ln-hero">
             <p className="ln-small rv">{L.intro.eyebrow}</p>
             <h1 id="ln-intro-title" className="ln-title rv">
-              <span className="ln-boxed ln-boxed-cut">{L.intro.titleA}</span>
+              <span className="ln-boxed">{L.intro.titleA}</span>
               <span className="ln-boxed">{L.intro.titleB}</span>
             </h1>
             <p className="ln-sub rv">{L.intro.body}</p>
@@ -101,17 +98,10 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <a href={`#${SECTION_IDS[1]}`} className="ln-scroll rv">
-            {L.scrollHint}
-            <ChevronDown className="h-4 w-4" aria-hidden />
-          </a>
         </section>
 
         {/* 2. Ce qu'il fait */}
-        <section id={SECTION_IDS[1]} className="ln-section ln-actions" aria-labelledby="ln-actions-title">
-          <div className="rv">
-            <ActionsStrip steps={L.actions.steps} />
-          </div>
+        <section id={SECTION_IDS[1]} className="ln-section" aria-labelledby="ln-actions-title">
           <div className="ln-hero">
             <p className="ln-small rv">{L.actions.eyebrow}</p>
             <h2 id="ln-actions-title" className="ln-title ln-title-md rv">
@@ -127,23 +117,25 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3. Ses promesses */}
-        <section id={SECTION_IDS[2]} className="ln-section ln-promises" aria-labelledby="ln-promises-title">
-          <h2 id="ln-promises-title" className="ln-small ln-promises-label rv">
-            {L.promises.eyebrow}
-          </h2>
-          <div className="rv">
-            <Promises
-              items={L.promises.items}
-              signature={L.promises.signature}
-              previousLabel={L.promises.previous}
-              nextLabel={L.promises.next}
-            />
-          </div>
-          <div className="ln-cta ln-promises-cta rv">
-            <Link href="/inscription" className="ln-pill ln-pill-lg">
-              {L.createAgent}
-            </Link>
+        {/* 3. Ses promesses : la promesse est le titre */}
+        <section id={SECTION_IDS[2]} className="ln-section" aria-labelledby="ln-promises-title">
+          <div className="ln-hero">
+            <h2 id="ln-promises-title" className="ln-small rv">
+              {L.promises.eyebrow}
+            </h2>
+            <div className="rv">
+              <Promises
+                items={L.promises.items}
+                signature={L.promises.signature}
+                previousLabel={L.promises.previous}
+                nextLabel={L.promises.next}
+              />
+            </div>
+            <div className="ln-cta rv">
+              <Link href="/inscription" className="ln-pill ln-pill-lg">
+                {L.createAgent}
+              </Link>
+            </div>
           </div>
         </section>
 
