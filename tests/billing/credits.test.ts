@@ -103,3 +103,29 @@ describe("l'agent et les crédits", () => {
     expect(store.credits.get(BIZ)).toBe(10);
   });
 });
+
+describe("tarifs affichés", () => {
+  it("formules en FCFA entiers, Pro plus avantageux que les recharges", async () => {
+    const { PLANS, formatAmount } = await import("@/billing/pricing");
+    for (const value of [PLANS.pro.priceFcfa, PLANS.pro.monthlyCredits, PLANS.topUp.priceFcfa, PLANS.topUp.credits]) {
+      expect(Number.isInteger(value)).toBe(true);
+      expect(value).toBeGreaterThan(0);
+    }
+    const proCostPerCredit = PLANS.pro.priceFcfa / PLANS.pro.monthlyCredits;
+    const topUpCostPerCredit = PLANS.topUp.priceFcfa / PLANS.topUp.credits;
+    expect(proCostPerCredit).toBeLessThan(topUpCostPerCredit);
+    expect(formatAmount(5000)).toBe("5 000");
+    expect(formatAmount(1500)).toBe("1 500");
+    expect(formatAmount(200)).toBe("200");
+  });
+
+  it("la réponse « Combien ça coûte ? » reprend les vrais chiffres", async () => {
+    const { PLANS, TRIAL_CREDITS } = await import("@/billing/pricing");
+    const { en } = await import("@/i18n/en");
+    const frAnswer = fr.landing.faq[0].a.replace(/\s/g, "");
+    for (const n of [TRIAL_CREDITS, PLANS.pro.priceFcfa, PLANS.pro.monthlyCredits, PLANS.topUp.priceFcfa, PLANS.topUp.credits]) {
+      expect(frAnswer).toContain(String(n));
+      expect(en.landing.faq[0].a.replace(/[\s,]/g, "")).toContain(String(n));
+    }
+  });
+});

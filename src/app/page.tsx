@@ -6,7 +6,8 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { PublicFooter, PublicHeader } from "@/components/public-chrome";
 import { Promises } from "@/components/landing/landing-parts";
-import { activeSection } from "@/components/landing/robot-math";
+import { Pricing } from "@/components/landing/pricing";
+import { activeSection, railVisible } from "@/components/landing/robot-math";
 import { useI18n } from "@/i18n/context";
 import "@/components/landing/landing.css";
 
@@ -25,9 +26,14 @@ export default function Home() {
   const { t, locale } = useI18n();
   const L = t.landing;
   const [section, setSection] = useState(0);
+  const [showRail, setShowRail] = useState(true);
 
   useEffect(() => {
-    const onScroll = () => setSection(activeSection(window.scrollY / Math.max(window.innerHeight, 1)));
+    const onScroll = () => {
+      const progress = window.scrollY / Math.max(window.innerHeight, 1);
+      setSection(activeSection(progress));
+      setShowRail(railVisible(progress));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -73,7 +79,7 @@ export default function Home() {
       <OrenRobot />
       <PublicHeader />
 
-      <nav className="ln-rail" aria-label={L.sectionsLabel}>
+      <nav className={showRail ? "ln-rail" : "ln-rail is-hidden"} aria-label={L.sectionsLabel}>
         {L.sections.map((name, i) => (
           <a key={name} href={`#${SECTION_IDS[i]}`} className={i === section ? "is-active" : undefined}>
             <span className="ln-rail-dot" aria-hidden />
@@ -138,6 +144,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Pricing />
 
         <section id="questions" className="ln-faq" aria-labelledby="ln-faq-title">
           <h2 id="ln-faq-title">{L.faqTitle}</h2>

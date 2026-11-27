@@ -35,3 +35,19 @@ export function balanceLevel(balance: number, unlimited = false): BalanceLevel {
   if (balance < LOW_BALANCE) return "low";
   return "ok";
 }
+
+/**
+ * Formules (prix en FCFA, entiers). Source unique : la vitrine les affiche,
+ * l'intégration GeniusPay (étape 2) s'en servira pour facturer.
+ */
+export const PLANS = {
+  /** Forfait Pro mensuel : crédits inclus chaque mois + fonctions Pro. */
+  pro: { priceFcfa: 5000, monthlyCredits: 1500 },
+  /** Recharge ponctuelle, pour tous les comptes. */
+  topUp: { priceFcfa: 1000, credits: 200 },
+} as const;
+
+/** Montant lisible : 5000 → « 5 000 » (espace insécable, jamais coupé en fin de ligne). */
+export function formatAmount(value: number): string {
+  return String(Math.trunc(value)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}

@@ -455,6 +455,7 @@ export const en = {
   },
   landing: {
     questionsLink: "Questions",
+    pricingLink: "Pricing",
     loginLink: "Log in",
     createAgent: "Create my agent",
     tryDemo: "Try the demo",
@@ -485,11 +486,40 @@ export const en = {
       previous: "Previous promise",
       next: "Next promise",
     },
+    pricing: {
+      eyebrow: "Pricing",
+      title: "Start for free.",
+      body: "Go Pro to sell every day. Top up credits as you need them.",
+      creditNote: "1 credit = 1 reply from your agent to a customer. A photo read: 10 credits, a voice note: 5.",
+      currency: "FCFA",
+      perMonth: "per month",
+      soon: "soon",
+      free: {
+        name: "Free",
+        price: "0",
+        line: "To try it with your real customers.",
+        features: ["{n} credits offered, once", "Your agent, your link and your QR code", "Live orders and conversations"],
+        cta: "Start for free",
+      },
+      pro: {
+        name: "Pro",
+        line: "To sell every day.",
+        features: ["{n} credits every month", "Products added by photo and by voice", "Your staff in the workspace"],
+        soonFeature: "Advanced agents that read your documents",
+        cta: "Choose Pro",
+      },
+      topUp: {
+        name: "Top-up",
+        line: "Whenever you need it, no commitment.",
+        features: ["{n} credits", "Free or Pro", "Secure online payment"],
+        cta: "Create my agent",
+      },
+    },
     faqTitle: "Questions",
     faq: [
       {
         q: "How much does it cost?",
-        a: "The demo is free during the launch. Prices will be announced before any payment.",
+        a: "You start for free with 200 credits. Pro costs 5,000 FCFA per month with 1,500 credits. A top-up costs 1,000 FCFA for 200 credits.",
       },
       {
         q: "Which businesses is it for?",

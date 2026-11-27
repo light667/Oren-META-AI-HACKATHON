@@ -97,7 +97,12 @@ export function activeSection(scroll: number, count = 3) {
   return clamp(Math.round(scroll), 0, count - 1);
 }
 
-/** Opacité de la scène 3D : elle s'efface quand les questions arrivent. */
+/** Opacité de la scène 3D : elle s'efface quand les tarifs arrivent. */
 export function sceneOpacity(scroll: number) {
-  return 1 - clamp((scroll - 2.3) / 0.5, 0, 1);
+  return 1 - clamp((scroll - 2.2) / 0.4, 0, 1);
+}
+
+/** Le rail des sections n'a de sens que pendant les trois écrans d'Oren. */
+export function railVisible(scroll: number) {
+  return scroll < 2.5;
 }

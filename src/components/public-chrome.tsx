@@ -63,6 +63,9 @@ export function PublicHeader() {
         <Wordmark />
       </Link>
       <nav className="ln-nav" aria-label={t.nav.home}>
+        <Link className="ln-link ln-hide-sm" href="/#tarifs">
+          {t.landing.pricingLink}
+        </Link>
         <Link className="ln-link ln-hide-sm" href="/#questions">
           {t.landing.questionsLink}
         </Link>

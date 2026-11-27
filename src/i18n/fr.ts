@@ -468,6 +468,7 @@ export const fr = {
   },
   landing: {
     questionsLink: "Questions",
+    pricingLink: "Tarifs",
     loginLink: "Se connecter",
     createAgent: "Créer mon agent",
     tryDemo: "Essayer la démo",
@@ -498,11 +499,40 @@ export const fr = {
       previous: "Promesse précédente",
       next: "Promesse suivante",
     },
+    pricing: {
+      eyebrow: "Tarifs",
+      title: "Commencez gratuitement.",
+      body: "Passez au Pro pour vendre tous les jours. Rechargez des crédits selon vos besoins.",
+      creditNote: "1 crédit = 1 réponse de votre agent à un client. Une photo lue : 10 crédits, une note vocale : 5.",
+      currency: "FCFA",
+      perMonth: "par mois",
+      soon: "bientôt",
+      free: {
+        name: "Gratuit",
+        price: "0",
+        line: "Pour essayer avec vos vrais clients.",
+        features: ["{n} crédits offerts, une seule fois", "Votre agent, votre lien et votre QR code", "Commandes et conversations en direct"],
+        cta: "Commencer gratuitement",
+      },
+      pro: {
+        name: "Pro",
+        line: "Pour vendre tous les jours.",
+        features: ["{n} crédits chaque mois", "Produits ajoutés par photo et par la voix", "Vos employés dans l'espace"],
+        soonFeature: "Agents avancés qui lisent vos documents",
+        cta: "Choisir le Pro",
+      },
+      topUp: {
+        name: "Recharge",
+        line: "Quand vous en avez besoin, sans engagement.",
+        features: ["{n} crédits", "Gratuit ou Pro", "Paiement en ligne sécurisé"],
+        cta: "Créer mon agent",
+      },
+    },
     faqTitle: "Questions",
     faq: [
       {
         q: "Combien ça coûte ?",
-        a: "La démonstration est gratuite pendant le lancement. Les prix seront annoncés avant tout paiement.",
+        a: "Vous commencez gratuitement avec 200 crédits. Le Pro coûte 5 000 FCFA par mois avec 1 500 crédits. Une recharge coûte 1 000 FCFA pour 200 crédits.",
       },
       {
         q: "Pour quel commerce ?",
