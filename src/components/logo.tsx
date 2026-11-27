@@ -55,7 +55,7 @@ export function LogoMark({
 export function Logo({
   className = "",
   markClassName = "h-7 w-7 text-brand",
-  wordmarkClassName = "font-heading text-xl font-extrabold tracking-tight text-foreground",
+  wordmarkClassName = "font-heading text-xl font-semibold tracking-tight text-foreground",
   showMark = true,
 }: {
   className?: string;

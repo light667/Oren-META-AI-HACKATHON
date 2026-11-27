@@ -22,7 +22,6 @@ import { getFirebaseAuth, isFirebaseConfigured } from "@/lib/firebase/client";
 import { signupSchema } from "@/lib/validation";
 import {
   AlertCircle,
-  ArrowRight,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -125,7 +124,7 @@ export function useCompleteSignIn() {
 
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="shadow-hard-lg relative rounded-xl border-2 border-ink bg-card p-6 sm:p-8">
+    <div className="sm:rounded-2xl sm:border sm:border-border sm:bg-card sm:p-8">
       {children}
     </div>
   );
@@ -138,8 +137,8 @@ export function Notice({ tone, children }: { tone: "error" | "success"; children
       role={tone === "error" ? "alert" : "status"}
       className={
         tone === "error"
-          ? "flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-xs leading-relaxed text-destructive"
-          : "flex items-start gap-2 rounded-xl bg-primary/10 p-3 text-xs leading-relaxed text-primary"
+          ? "flex items-start gap-2 rounded-lg bg-destructive/10 p-3 text-[13px] leading-relaxed text-destructive"
+          : "flex items-start gap-2 rounded-lg bg-success/10 p-3 text-[13px] leading-relaxed text-success"
       }
     >
       <Icon className="mt-px h-4 w-4 shrink-0" />
@@ -154,7 +153,7 @@ export function SubmitButton({ busy, children }: { busy: boolean; children: Reac
     <Button
       type="submit"
       disabled={busy}
-      className="hover-press shadow-hard h-11 w-full rounded-lg border-2 border-ink bg-flame font-semibold text-white hover:bg-flame"
+      className="h-12 w-full rounded-full bg-primary text-[15px] font-medium text-primary-foreground hover:bg-primary/90"
     >
       {busy ? (
         <span className="flex items-center gap-2">
@@ -164,7 +163,6 @@ export function SubmitButton({ busy, children }: { busy: boolean; children: Reac
       ) : (
         <span className="flex items-center justify-center gap-2">
           {children}
-          <ArrowRight className="h-4 w-4" />
         </span>
       )}
     </Button>
@@ -173,7 +171,7 @@ export function SubmitButton({ busy, children }: { busy: boolean; children: Reac
 
 function FieldLabel({ htmlFor, children }: { htmlFor?: string; children: React.ReactNode }) {
   return (
-    <Label htmlFor={htmlFor} className="text-xs font-semibold text-muted-foreground">
+    <Label htmlFor={htmlFor} className="text-[13px] font-medium text-muted-foreground">
       {children}
     </Label>
   );
@@ -208,7 +206,7 @@ export function PasswordField({
           placeholder={t.auth.passwordPlaceholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-11 rounded-xl pl-10 pr-11"
+          className="h-11 rounded-lg pl-10 pr-11"
         />
         <button
           type="button"
@@ -239,7 +237,7 @@ function EmailField({ value, onChange }: { value: string; onChange: (v: string) 
           placeholder={t.auth.emailPlaceholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-11 rounded-xl pl-10"
+          className="h-11 rounded-lg pl-10"
         />
       </div>
     </div>
@@ -289,7 +287,7 @@ function GoogleButton({
         variant="outline"
         onClick={run}
         disabled={disabled || busy}
-        className="h-11 w-full gap-2 rounded-xl font-semibold"
+        className="h-11 w-full gap-2 rounded-full font-medium"
       >
         {busy ? (
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -298,7 +296,7 @@ function GoogleButton({
         )}
         {t.auth.google}
       </Button>
-      <div className="my-5 flex items-center gap-3 text-[11px] uppercase tracking-wider text-muted-foreground">
+      <div className="my-5 flex items-center gap-3 text-[11px] text-muted-foreground">
         <span className="h-px flex-1 bg-border" />
         {t.auth.or}
         <span className="h-px flex-1 bg-border" />
@@ -376,10 +374,10 @@ function VerifyEmailCard({ user, onBack }: { user: FirebaseUser; onBack: () => v
 
   return (
     <Shell>
-      <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-lg bg-brand-soft text-brand">
+      <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary text-foreground">
         <MailCheck className="h-7 w-7" />
       </div>
-      <h1 className="text-center text-2xl font-bold tracking-tight">{t.auth.verifyTitle}</h1>
+      <h1 className="text-center text-2xl font-medium tracking-tight">{t.auth.verifyTitle}</h1>
       <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground">
         {t.auth.verifyBody.replace("{email}", user.email ?? "")}
       </p>
@@ -389,7 +387,7 @@ function VerifyEmailCard({ user, onBack }: { user: FirebaseUser; onBack: () => v
           type="button"
           onClick={confirm}
           disabled={busy}
-          className="h-11 w-full rounded-xl font-semibold"
+          className="h-11 w-full rounded-full font-medium"
         >
           {busy ? t.common.loading : t.auth.verifyDone}
         </Button>
@@ -397,7 +395,7 @@ function VerifyEmailCard({ user, onBack }: { user: FirebaseUser; onBack: () => v
           <button
             type="button"
             onClick={resend}
-            className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 font-medium text-foreground underline underline-offset-4 hover:text-brand"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             {t.auth.verifyResend}
@@ -419,7 +417,7 @@ function NotConfigured({ title }: { title: string }) {
   const { t } = useI18n();
   return (
     <Shell>
-      <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
+      <h1 className="text-[32px] font-medium leading-tight tracking-tight">{title}</h1>
       <p className="mt-3 text-sm text-muted-foreground">{t.auth.notConfigured}</p>
     </Shell>
   );
@@ -500,7 +498,7 @@ export function LoginForm({ showError, verified }: { showError: boolean; verifie
   return (
     <Shell>
       <div className="mb-6 space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">{t.auth.loginTitle}</h1>
+        <h1 className="text-[32px] font-medium leading-tight tracking-tight">{t.auth.loginTitle}</h1>
         <p className="text-sm leading-relaxed text-muted-foreground">{t.auth.loginBody}</p>
       </div>
 
@@ -519,7 +517,7 @@ export function LoginForm({ showError, verified }: { showError: boolean; verifie
           <button
             type="button"
             onClick={reset}
-            className="text-xs font-semibold text-primary hover:underline"
+            className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-brand"
           >
             {t.auth.forgotPassword}
           </button>
@@ -532,7 +530,7 @@ export function LoginForm({ showError, verified }: { showError: boolean; verifie
 
         <p className="pt-2 text-center text-xs text-muted-foreground">
           {t.auth.noAccount}{" "}
-          <Link href="/inscription" className="font-semibold text-primary hover:underline">
+          <Link href="/inscription" className="font-medium text-foreground underline underline-offset-4 hover:text-brand">
             {t.auth.signupLink}
           </Link>
         </p>
@@ -645,7 +643,7 @@ export function SignupForm({ invitation = false }: { invitation?: boolean }) {
   return (
     <Shell>
       <div className="mb-6 space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-[32px] font-medium leading-tight tracking-tight">
           {invitation ? t.auth.inviteSignupTitle : t.auth.signupTitle}
         </h1>
         <p className="text-sm leading-relaxed text-muted-foreground">
@@ -665,7 +663,7 @@ export function SignupForm({ invitation = false }: { invitation?: boolean }) {
                 placeholder={t.auth.businessNamePlaceholder}
                 value={form.businessName}
                 onChange={set("businessName")}
-                className="h-11 rounded-xl"
+                className="h-11 rounded-lg"
               />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -681,7 +679,7 @@ export function SignupForm({ invitation = false }: { invitation?: boolean }) {
                     setSlugEdited(Boolean(val));
                     setForm((p) => ({ ...p, slug: val }));
                   }}
-                  className="h-11 rounded-xl"
+                  className="h-11 rounded-lg"
                 />
               </div>
               <div className="space-y-2">
@@ -694,7 +692,7 @@ export function SignupForm({ invitation = false }: { invitation?: boolean }) {
                   placeholder={t.auth.phonePlaceholder}
                   value={form.phone}
                   onChange={set("phone")}
-                  className="h-11 rounded-xl"
+                  className="h-11 rounded-lg"
                 />
               </div>
             </div>
@@ -727,7 +725,7 @@ export function SignupForm({ invitation = false }: { invitation?: boolean }) {
 
         <p className="pt-2 text-center text-xs text-muted-foreground">
           {t.auth.alreadyAccount}{" "}
-          <Link href="/connexion" className="font-semibold text-primary hover:underline">
+          <Link href="/connexion" className="font-medium text-foreground underline underline-offset-4 hover:text-brand">
             {t.auth.loginLink}
           </Link>
         </p>

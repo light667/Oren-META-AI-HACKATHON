@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { fr } from "@/i18n/fr";
 import "./globals.css";
 import { I18nProvider } from "@/i18n/context";
 import { siteUrl as getSiteUrl } from "@/lib/site-url";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
-// Charte « Énergie » : Space Grotesk pour les titres, Inter pour le corps.
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  display: "swap",
-  variable: "--font-display",
-});
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["500"],
@@ -62,7 +55,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fafafa",
+  themeColor: "#f4f1ea",
   width: "device-width",
   initialScale: 1,
 };
@@ -71,7 +64,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${display.variable} ${mono.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="fr" className={`${inter.variable} ${mono.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
         <script
           dangerouslySetInnerHTML={{

@@ -136,7 +136,7 @@ export function VoiceRecorder({
             type="button"
             variant="destructive"
             onClick={stop}
-            className="h-11 rounded-xl px-5 text-xs font-bold shadow-md shadow-destructive/20 animate-pulse"
+            className="h-11 rounded-xl px-5 text-xs font-semibold animate-pulse"
           >
             <Square className="mr-2 h-4 w-4 fill-current" />
             <span>
@@ -148,7 +148,7 @@ export function VoiceRecorder({
             type="button"
             onClick={start}
             disabled={busy}
-            className="h-11 rounded-xl bg-primary px-5 text-xs font-bold text-primary-foreground shadow-md shadow-primary/20 hover:opacity-90 active:scale-95 transition-all"
+            className="h-11 rounded-xl bg-primary px-5 text-xs font-semibold text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-colors"
           >
             <Mic className="mr-2 h-4 w-4" />
             <span>{audioUrl ? t.setup.recordAgain : t.setup.recordVoice}</span>
@@ -195,7 +195,7 @@ export function VoiceRecorder({
             variant="ghost"
             size="sm"
             onClick={retry}
-            className="ml-auto h-7 px-2 text-xs font-bold text-destructive hover:bg-destructive/20"
+            className="ml-auto h-7 px-2 text-xs font-semibold text-destructive hover:bg-destructive/20"
           >
             {t.common.retry}
           </Button>

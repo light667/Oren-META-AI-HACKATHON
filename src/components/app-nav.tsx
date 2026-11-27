@@ -15,12 +15,18 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { SignOutButton } from "@/components/sign-out-button";
 import { useI18n } from "@/i18n/context";
 
 interface Props {
   isOwner: boolean;
 }
 
+function isActivePath(pathname: string, href: string) {
+  return href === "/app" ? pathname === "/app" : pathname.startsWith(href);
+}
+
+/** Barre latérale : lignes calmes, la page active sur un léger fond. */
 export function DesktopAppNav({ isOwner }: Props) {
   const pathname = usePathname();
   const { t } = useI18n();
@@ -37,29 +43,22 @@ export function DesktopAppNav({ isOwner }: Props) {
   ];
 
   return (
-    <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3" aria-label="Navigation principale">
+    <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4" aria-label={t.nav.mainLabel}>
       {links.map((link) => {
-        const isActive =
-          link.href === "/app"
-            ? pathname === "/app"
-            : pathname.startsWith(link.href);
+        const active = isActivePath(pathname, link.href);
         const Icon = link.icon;
         return (
           <Link
             key={link.href}
             href={link.href}
-            className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-150 ${
-              isActive
-                ? "bg-primary text-primary-foreground shadow-xs"
-                : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+            aria-current={active ? "page" : undefined}
+            className={`flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm transition-colors ${
+              active
+                ? "bg-secondary font-medium text-foreground"
+                : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
             }`}
           >
-            <Icon
-              className={`h-4 w-4 shrink-0 transition-colors ${
-                isActive ? "text-primary-foreground" : "text-muted-foreground group-hover:text-foreground"
-              }`}
-              aria-hidden
-            />
+            <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
             <span className="truncate">{link.label}</span>
           </Link>
         );
@@ -69,10 +68,8 @@ export function DesktopAppNav({ isOwner }: Props) {
 }
 
 /**
- * Navigation mobile patron (Tâche D5) :
- * 5 entrées maximum (Accueil, Commandes, Conversations, Menu, Plus).
- * « Plus » ouvre une feuille avec Mon entreprise, Équipe, Mise en route, Mon lien et QR.
- * Libellés complets, sans troncature.
+ * Navigation mobile : 5 entrées au plus (Accueil, Commandes,
+ * Conversations, Menu, Plus). « Plus » ouvre une feuille avec le reste.
  */
 export function MobileBottomNav({ isOwner }: Props) {
   const pathname = usePathname();
@@ -85,96 +82,84 @@ export function MobileBottomNav({ isOwner }: Props) {
     { href: "/app/conversations", label: t.nav.conversations, icon: MessagesSquare },
     { href: "/app/menu", label: t.nav.menu, icon: MenuIcon },
   ];
-
   const moreLinks = [
     { href: "/app/entreprise", label: t.nav.business, icon: Store },
     ...(isOwner ? [{ href: "/app/equipe", label: t.nav.team, icon: Users }] : []),
     ...(isOwner ? [{ href: "/app/mise-en-route", label: t.nav.setup, icon: Rocket }] : []),
     { href: "/app/lien", label: t.nav.linkQr, icon: Link2 },
   ];
-
-  const isMoreActive = moreLinks.some((l) => pathname.startsWith(l.href));
+  const moreActive = moreLinks.some((l) => pathname.startsWith(l.href));
+  const tab = (active: boolean) =>
+    `flex min-w-0 flex-1 flex-col items-center justify-center gap-1 text-[11px] transition-colors ${
+      active ? "font-medium text-foreground" : "text-muted-foreground"
+    }`;
 
   return (
     <>
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 flex h-16 items-center justify-around border-t border-border/60 bg-background/95 px-1 py-1 backdrop-blur-xl md:hidden"
-        aria-label="Navigation mobile"
+        className="fixed inset-x-0 bottom-0 z-40 flex h-16 items-stretch border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
+        aria-label={t.nav.mainLabel}
       >
         {mainLinks.map((link) => {
-          const isActive =
-            link.href === "/app"
-              ? pathname === "/app"
-              : pathname.startsWith(link.href);
+          const active = isActivePath(pathname, link.href);
           const Icon = link.icon;
           return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-semibold transition-all ${
-                isActive
-                  ? "text-primary font-bold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Icon className="h-5 w-5" aria-hidden />
-              <span>{link.label}</span>
+            <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined} className={tab(active)}>
+              <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+              <span className="max-w-full truncate px-1">{link.label}</span>
             </Link>
           );
         })}
-
-        {/* 5ème entrée : Plus */}
-        <button
-          type="button"
-          onClick={() => setOpenSheet(true)}
-          className={`flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-semibold transition-all ${
-            isMoreActive
-              ? "text-primary font-bold"
-              : "text-muted-foreground hover:text-foreground"
-          }`}
-          aria-label="Plus d'options"
-        >
-          <MoreHorizontal className="h-5 w-5" aria-hidden />
-          <span>Plus</span>
+        <button type="button" onClick={() => setOpenSheet(true)} className={tab(moreActive)}>
+          <MoreHorizontal className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+          <span>{t.nav.more}</span>
         </button>
       </nav>
 
-      {/* Feuille du bas pour l'onglet Plus */}
       {openSheet && (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/60 backdrop-blur-xs md:hidden">
-          <div className="w-full rounded-t-3xl border-t border-border/80 bg-background p-5 shadow-2xl animate-oren-rise space-y-4">
-            <div className="flex items-center justify-between border-b border-border/60 pb-3">
-              <h2 className="font-heading text-base font-bold text-foreground">Menu et réglages</h2>
+        <div
+          className="fixed inset-0 z-50 flex items-end bg-black/40 md:hidden"
+          onClick={() => setOpenSheet(false)}
+        >
+          <div
+            role="dialog"
+            aria-label={t.nav.moreTitle}
+            className="animate-oren-rise w-full rounded-t-2xl border-t border-border bg-background p-4 pb-[max(16px,env(safe-area-inset-bottom))]"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-2">
+              <h2 className="text-base font-medium">{t.nav.moreTitle}</h2>
               <button
                 type="button"
                 onClick={() => setOpenSheet(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
-                aria-label="Fermer"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                aria-label={t.nav.close}
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-
-            <div className="space-y-1.5 py-1">
+            <div className="space-y-0.5">
               {moreLinks.map((link) => {
-                const isActive = pathname.startsWith(link.href);
+                const active = pathname.startsWith(link.href);
                 const Icon = link.icon;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setOpenSheet(false)}
-                    className={`flex items-center gap-3.5 rounded-2xl px-4 py-3 text-sm font-semibold transition-all ${
-                      isActive
-                        ? "bg-primary text-primary-foreground shadow-xs font-bold"
-                        : "text-foreground hover:bg-secondary"
+                    aria-current={active ? "page" : undefined}
+                    className={`flex h-12 items-center gap-3 rounded-lg px-3 text-[15px] transition-colors ${
+                      active ? "bg-secondary font-medium" : "hover:bg-secondary/60"
                     }`}
                   >
-                    <Icon className="h-5 w-5 shrink-0" aria-hidden />
+                    <Icon className="h-5 w-5 shrink-0 text-muted-foreground" strokeWidth={1.75} aria-hidden />
                     <span>{link.label}</span>
                   </Link>
                 );
               })}
+            </div>
+            <div className="mt-2 border-t border-border pt-2">
+              <SignOutButton />
             </div>
           </div>
         </div>

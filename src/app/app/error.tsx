@@ -11,7 +11,7 @@ export default function AppError({ reset }: { error: Error; reset: () => void })
       <button
         type="button"
         onClick={reset}
-        className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-6 text-sm font-bold text-primary-foreground active:scale-95"
+        className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground active:scale-[0.98]"
       >
         {t.common.retry}
       </button>

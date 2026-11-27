@@ -27,7 +27,7 @@ export function ConversationInbox({ items }: { items: InboxItem[] }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             {t.conversations.title}
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-muted-foreground">{t.conversations.description}</p>
@@ -38,7 +38,7 @@ export function ConversationInbox({ items }: { items: InboxItem[] }) {
           <button
             type="button"
             onClick={() => setFilter("all")}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
               filter === "all"
                 ? "bg-brand text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -49,7 +49,7 @@ export function ConversationInbox({ items }: { items: InboxItem[] }) {
           <button
             type="button"
             onClick={() => setFilter("handoff")}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
               filter === "handoff"
                 ? "bg-brand text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -61,7 +61,7 @@ export function ConversationInbox({ items }: { items: InboxItem[] }) {
       </div>
 
       {visible.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-border/80 bg-card/30 p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-border/80 bg-card/30 p-12 text-center">
           <MessageSquare className="mx-auto h-8 w-8 text-muted-foreground/40 mb-3" />
           <p className="text-sm font-medium text-muted-foreground">
             {filter === "handoff" ? t.conversations.emptyFiltered : t.conversations.empty}
@@ -75,15 +75,15 @@ export function ConversationInbox({ items }: { items: InboxItem[] }) {
               <li key={item.id}>
                 <Link
                   href={`/app/conversations/${item.id}`}
-                  className={`group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border bg-card p-4 shadow-xs transition-all duration-200 hover:shadow-md ${
+                  className={`group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border bg-card p-4 shadow-xs transition-colors duration-200 hover: ${
                     isHandoff
                       ? "border-amber-500/60 ring-1 ring-amber-500/20"
-                      : "border-border/70 hover:border-brand/50"
+                      : "border-border/70 hover:border-foreground/20"
                   }`}
                 >
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-xs uppercase tracking-wider text-foreground">
+                      <span className="font-semibold text-xs text-foreground">
                         {item.channel}
                       </span>
                       <span className="text-[11px] text-muted-foreground">•</span>
@@ -95,12 +95,12 @@ export function ConversationInbox({ items }: { items: InboxItem[] }) {
                         })}
                       </span>
                       {isHandoff && (
-                        <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                        <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
                           {t.conversations.handoffBadge}
                         </span>
                       )}
                       {item.assistant_paused && (
-                        <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                        <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
                           {t.conversations.pausedBadge}
                         </span>
                       )}

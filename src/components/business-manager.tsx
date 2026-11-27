@@ -143,7 +143,7 @@ export function BusinessManager({
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {t.business.title}
         </h1>
         <p className="mt-1 text-xs sm:text-sm text-muted-foreground">{t.business.description}</p>
@@ -164,11 +164,11 @@ export function BusinessManager({
 
       <form onSubmit={saveInfo} className="space-y-6">
         {/* Horaires d'ouverture */}
-        <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
+        <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
           <div className="flex items-center gap-2.5 border-b border-border/60 pb-4">
-            <Clock className="h-5 w-5 text-brand" />
+            <Clock className="h-5 w-5 text-muted-foreground" />
             <div>
-              <h2 className="font-heading text-lg font-bold text-foreground">
+              <h2 className="font-heading text-lg font-semibold text-foreground">
                 {t.business.hoursTitle}
               </h2>
               <p className="text-xs text-muted-foreground">{t.business.hoursHelp}</p>
@@ -178,7 +178,7 @@ export function BusinessManager({
           <div className="grid gap-3 sm:grid-cols-2">
             {DAY_KEYS.map((day, index) => (
               <div key={day} className="space-y-1">
-                <Label htmlFor={`day-${day}`} className="text-xs font-semibold uppercase text-muted-foreground">
+                <Label htmlFor={`day-${day}`} className="text-xs font-semibold text-muted-foreground">
                   {t.business.days[index]}
                 </Label>
                 <Input
@@ -195,16 +195,16 @@ export function BusinessManager({
         </div>
 
         {/* Adresse et Règles */}
-        <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-4 shadow-xs">
+        <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-4 shadow-xs">
           <div className="flex items-center gap-2.5 border-b border-border/60 pb-4">
-            <Store className="h-5 w-5 text-brand" />
-            <h2 className="font-heading text-lg font-bold text-foreground">
+            <Store className="h-5 w-5 text-muted-foreground" />
+            <h2 className="font-heading text-lg font-semibold text-foreground">
               Coordonnées & Règles
             </h2>
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="address" className="text-xs font-semibold uppercase text-muted-foreground">
+            <Label htmlFor="address" className="text-xs font-semibold text-muted-foreground">
               {t.business.addressLabel}
             </Label>
             <Input
@@ -218,7 +218,7 @@ export function BusinessManager({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="rules" className="text-xs font-semibold uppercase text-muted-foreground">
+            <Label htmlFor="rules" className="text-xs font-semibold text-muted-foreground">
               {t.business.rulesLabel}
             </Label>
             <Textarea
@@ -233,7 +233,7 @@ export function BusinessManager({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="freeText" className="text-xs font-semibold uppercase text-muted-foreground">
+            <Label htmlFor="freeText" className="text-xs font-semibold text-muted-foreground">
               {t.business.freeTextLabel}
             </Label>
             <Textarea
@@ -252,7 +252,7 @@ export function BusinessManager({
               <Button
                 type="submit"
                 disabled={busy}
-                className="h-10 rounded-xl bg-brand px-6 text-xs font-bold text-white hover:bg-brand-strong"
+                className="h-10 rounded-xl bg-primary px-6 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
               >
                 {busy ? t.common.saving : t.common.save}
               </Button>
@@ -268,11 +268,11 @@ export function BusinessManager({
       </form>
 
       {/* Zones de livraison */}
-      <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-6 shadow-xs">
+      <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-6 shadow-xs">
         <div className="flex items-center gap-2.5 border-b border-border/60 pb-4">
-          <MapPin className="h-5 w-5 text-brand" />
+          <MapPin className="h-5 w-5 text-muted-foreground" />
           <div>
-            <h2 className="font-heading text-lg font-bold text-foreground">
+            <h2 className="font-heading text-lg font-semibold text-foreground">
               {t.business.zonesTitle}
             </h2>
             <p className="text-xs text-muted-foreground">{t.business.zonesHelp}</p>
@@ -282,7 +282,7 @@ export function BusinessManager({
         {canEdit && (
           <form onSubmit={addZone} className="flex flex-wrap items-end gap-3 rounded-2xl bg-secondary/30 p-3.5">
             <div className="min-w-40 flex-1 space-y-1">
-              <Label htmlFor="zone-name" className="text-xs font-semibold uppercase text-muted-foreground">
+              <Label htmlFor="zone-name" className="text-xs font-semibold text-muted-foreground">
                 {t.business.zoneNeighborhood}
               </Label>
               <Input
@@ -296,7 +296,7 @@ export function BusinessManager({
             </div>
 
             <div className="w-32 space-y-1">
-              <Label htmlFor="zone-fee" className="text-xs font-semibold uppercase text-muted-foreground">
+              <Label htmlFor="zone-fee" className="text-xs font-semibold text-muted-foreground">
                 {t.business.zoneFee}
               </Label>
               <Input
@@ -306,14 +306,14 @@ export function BusinessManager({
                 placeholder="500"
                 value={zoneForm.fee}
                 onChange={(e) => setZoneForm((p) => ({ ...p, fee: e.target.value }))}
-                className="h-9 rounded-xl text-xs font-bold text-brand"
+                className="h-9 rounded-xl text-xs font-semibold text-brand"
               />
             </div>
 
             <Button
               type="submit"
               disabled={busy}
-              className="h-9 rounded-xl bg-brand px-4 text-xs font-bold text-white hover:bg-brand-strong"
+              className="h-9 rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
             >
               <Plus className="mr-1 h-3.5 w-3.5" />
               {t.business.zoneAdd}
@@ -331,8 +331,8 @@ export function BusinessManager({
                 className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card p-3 shadow-xs"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-bold text-sm text-foreground">{zone.neighborhood}</span>
-                  <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-extrabold text-brand">
+                  <span className="font-semibold text-sm text-foreground">{zone.neighborhood}</span>
+                  <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand">
                     {formatFcfa(zone.fee_fcfa)}
                   </span>
                 </div>
@@ -370,9 +370,9 @@ export function BusinessManager({
 
       {/* Dialogue de suppression d'une zone */}
       <Dialog open={Boolean(deletingZone)} onOpenChange={(open) => !open && setDeletingZone(null)}>
-        <DialogContent className="rounded-3xl border-border/80 sm:max-w-sm">
+        <DialogContent className="rounded-2xl border-border/80 sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold">{t.business.zoneDeleteTitle}</DialogTitle>
+            <DialogTitle className="text-base font-semibold">{t.business.zoneDeleteTitle}</DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground pt-1">
               {t.business.zoneDeleteBody}
             </DialogDescription>
@@ -395,7 +395,7 @@ export function BusinessManager({
                   setDeletingZone(null);
                 }
               }}
-              className="rounded-xl text-xs font-bold"
+              className="rounded-xl text-xs font-semibold"
             >
               {t.common.delete}
             </Button>

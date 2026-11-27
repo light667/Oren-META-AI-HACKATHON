@@ -30,7 +30,7 @@ function Icon({ tone, children }: { tone: "brand" | "warn"; children: React.Reac
     <div
       className={
         tone === "brand"
-          ? "mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand"
+          ? "mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary text-foreground"
           : "mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600"
       }
     >
@@ -137,14 +137,14 @@ export function AuthAction({ mode, oobCode }: { mode: string; oobCode: string })
         <Icon tone="brand">
           <MailCheck className="h-7 w-7" />
         </Icon>
-        <h1 className="text-center text-2xl font-bold tracking-tight">{t.auth.actionVerifiedTitle}</h1>
+        <h1 className="text-center text-2xl font-medium tracking-tight">{t.auth.actionVerifiedTitle}</h1>
         <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground">{body}</p>
         {view.kind === "verified" && view.continuing ? (
           <div className="mt-6 flex justify-center">
             <Loader2 className="h-5 w-5 animate-spin text-brand" />
           </div>
         ) : (
-          <Link href="/connexion?verifie=1" className={cn(buttonVariants(), "mt-6 h-11 w-full rounded-xl font-semibold")}>
+          <Link href="/connexion?verifie=1" className={cn(buttonVariants(), "mt-6 h-11 w-full rounded-full font-medium")}>
           {t.auth.actionContinue}
         </Link>
         )}
@@ -158,7 +158,7 @@ export function AuthAction({ mode, oobCode }: { mode: string; oobCode: string })
         <Icon tone="brand">
           <KeyRound className="h-7 w-7" />
         </Icon>
-        <h1 className="text-center text-2xl font-bold tracking-tight">{t.auth.resetTitle}</h1>
+        <h1 className="text-center text-2xl font-medium tracking-tight">{t.auth.resetTitle}</h1>
         <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground">
           {t.auth.resetBody.replace("{email}", view.email)}
         </p>
@@ -182,11 +182,11 @@ export function AuthAction({ mode, oobCode }: { mode: string; oobCode: string })
       <Icon tone="warn">
         <AlertTriangle className="h-7 w-7" />
       </Icon>
-      <h1 className="text-center text-2xl font-bold tracking-tight">{t.auth.actionInvalidTitle}</h1>
+      <h1 className="text-center text-2xl font-medium tracking-tight">{t.auth.actionInvalidTitle}</h1>
       <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground">
         {t.auth.actionInvalidBody}
       </p>
-      <Link href="/connexion" className={cn(buttonVariants(), "mt-6 h-11 w-full rounded-xl font-semibold")}>
+      <Link href="/connexion" className={cn(buttonVariants(), "mt-6 h-11 w-full rounded-full font-medium")}>
           {t.auth.loginLink}
         </Link>
     </Shell>

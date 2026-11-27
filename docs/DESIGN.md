@@ -82,3 +82,8 @@ Chaleureux, fiable, local. Un commerçant de Lomé doit comprendre le produit en
 ## Vérification visuelle
 
 Captures de chaque écran principal à 390 px et à 1280 px de large, enregistrées dans `docs/captures/`.
+
+## Alignement de toute l'app sur la vitrine (2026-11-27)
+Les couleurs globales (`src/app/globals.css`) sont celles de la vitrine : papier `#f4f1ea`, encre `#1f1b16`, surfaces en pas de papier, turquoise réservé à Oren et aux rares accents (`--brand`). Les boutons principaux sont à l'encre (`--primary`) et arrondis comme sur la page d'accueil. Une seule police : Inter (Space Grotesk retirée).
+Retirés partout : ombres pleines décalées, bordures épaisses noires, libellés en majuscules espacées, gras 700-800, flous, pulsations sur des éléments qui ne sont pas en direct, textes de moins de 11 px. La connexion et l'inscription sont sur fond papier, sans carte sur mobile. L'espace patron a une barre latérale calme (page active sur un léger fond) et un en-tête mobile avec crédits, langue et thème ; la déconnexion mobile est dans « Plus ». Le chat client utilise le logo Oren en couleur.
+Non vérifié à l'écran : les pages de l'espace patron (connexion réelle nécessaire).

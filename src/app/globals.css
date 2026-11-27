@@ -60,98 +60,106 @@
   --shadow-glow: 0 0 25px -5px rgba(13, 148, 136, 0.35);
 }
 
-/* Palette « IA intuitive et chaleureuse » : 60 % blanc cassé / gris clair,
-   30 % noir carbone (texte, aplats), 10 % turquoise (action, accents). */
+/* Palette de la vitrine (docs/DESIGN.md) : papier chaud, encre presque noire,
+   turquoise réservé à Oren et aux rares accents. Les boutons principaux sont
+   à l'encre, comme sur la page d'accueil. Une seule police : Inter. */
 :root {
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
-  --font-heading: var(--font-display), "Space Grotesk", var(--font-inter), sans-serif;
-  --brand: #0d9488;
-  --brand-strong: #0f766e;
-  --brand-soft: #ccfbf1;
+  --font-heading: var(--font-inter), "Inter", system-ui, sans-serif;
+  --brand: #0f766e;
+  --brand-strong: #115e59;
+  --brand-soft: #dff3ef;
   --brand-foreground: #ffffff;
-  --flame: #0d9488;
-  --flame-strong: #0f766e;
-  --flame-soft: #ccfbf1;
-  --ink: #18181b;
-  --background: #fafafa;
-  --foreground: #18181b;
-  --card: #ffffff;
-  --card-foreground: #18181b;
-  --popover: #ffffff;
-  --popover-foreground: #18181b;
-  --primary: #0d9488;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
+  --flame: #1f1b16;
+  --flame-strong: #000000;
+  --flame-soft: #ece7dd;
+  --ink: #1f1b16;
+  --background: #f4f1ea;
+  --foreground: #1f1b16;
+  --card: #fbf9f4;
+  --card-foreground: #1f1b16;
+  --popover: #fbf9f4;
+  --popover-foreground: #1f1b16;
+  --primary: #1f1b16;
+  --primary-foreground: #fbf9f4;
+  --secondary: #ece7dd;
+  --secondary-foreground: #1f1b16;
+  --muted: #ece7dd;
+  --muted-foreground: #5e554a;
+  --accent: #ece7dd;
+  --accent-foreground: #1f1b16;
   --success: #15803d;
   --warning: #b45309;
-  --destructive: #dc2626;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #0d9488;
-  --chart-1: #0d9488;
-  --chart-2: #18181b;
-  --chart-3: #ec4899;
-  --chart-4: #f59e0b;
-  --chart-5: #71717a;
-  --radius: 0.5rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #18181b;
-  --sidebar-primary: #0d9488;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f4f4f5;
-  --sidebar-accent-foreground: #18181b;
-  --sidebar-border: #e4e4e7;
-  --sidebar-ring: #0d9488;
+  --destructive: #c2410c;
+  --border: #e2dccf;
+  --input: #ddd6c8;
+  --ring: #1f1b16;
+  --chart-1: #0f766e;
+  --chart-2: #1f1b16;
+  --chart-3: #8a847a;
+  --chart-4: #b45309;
+  --chart-5: #c9c1b3;
+  --radius: 0.625rem;
+  --sidebar: #f4f1ea;
+  --sidebar-foreground: #1f1b16;
+  --sidebar-primary: #1f1b16;
+  --sidebar-primary-foreground: #fbf9f4;
+  --sidebar-accent: #ece7dd;
+  --sidebar-accent-foreground: #1f1b16;
+  --sidebar-border: #e2dccf;
+  --sidebar-ring: #1f1b16;
+  /* Couleurs du logo (LogoMark colored) */
+  --oren-ring: #0d9488;
+  --oren-screen: #1f1b16;
+  --oren-eyes: #f4f1ea;
 }
 
-/* Mode sombre : noir zinc, turquoise lumineux, traits clairs */
+/* Mode sombre : encre chaude, papier clair pour les boutons */
 .dark {
   --brand: #2dd4bf;
   --brand-strong: #5eead4;
-  --brand-soft: #042f2e;
+  --brand-soft: #0f2a27;
   --brand-foreground: #042f2e;
-  --flame: #0f766e;
-  --flame-strong: #2dd4bf;
-  --flame-soft: #042f2e;
-  --ink: #fafafa;
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #18181b;
-  --card-foreground: #fafafa;
-  --popover: #18181b;
-  --popover-foreground: #fafafa;
-  --primary: #2dd4bf;
-  --primary-foreground: #042f2e;
-  --secondary: #27272a;
-  --secondary-foreground: #fafafa;
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
-  --accent: #27272a;
-  --accent-foreground: #fafafa;
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --destructive: #f87171;
-  --border: #27272a;
-  --input: #27272a;
-  --ring: #2dd4bf;
+  --flame: #efe9de;
+  --flame-strong: #ffffff;
+  --flame-soft: #262421;
+  --ink: #efe9de;
+  --background: #161513;
+  --foreground: #efe9de;
+  --card: #1c1a18;
+  --card-foreground: #efe9de;
+  --popover: #1c1a18;
+  --popover-foreground: #efe9de;
+  --primary: #efe9de;
+  --primary-foreground: #161513;
+  --secondary: #262421;
+  --secondary-foreground: #efe9de;
+  --muted: #262421;
+  --muted-foreground: #aaa398;
+  --accent: #262421;
+  --accent-foreground: #efe9de;
+  --success: #4cc38a;
+  --warning: #f0b35a;
+  --destructive: #f07a52;
+  --border: #2e2b27;
+  --input: #3a3631;
+  --ring: #efe9de;
   --chart-1: #2dd4bf;
-  --chart-2: #fafafa;
-  --chart-3: #f472b6;
-  --chart-4: #fbbf24;
-  --chart-5: #a1a1aa;
-  --sidebar: #18181b;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #2dd4bf;
-  --sidebar-primary-foreground: #042f2e;
-  --sidebar-accent: #27272a;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: #27272a;
-  --sidebar-ring: #2dd4bf;
+  --chart-2: #efe9de;
+  --chart-3: #8a847a;
+  --chart-4: #f0b35a;
+  --chart-5: #4a453e;
+  --sidebar: #161513;
+  --sidebar-foreground: #efe9de;
+  --sidebar-primary: #efe9de;
+  --sidebar-primary-foreground: #161513;
+  --sidebar-accent: #262421;
+  --sidebar-accent-foreground: #efe9de;
+  --sidebar-border: #2e2b27;
+  --sidebar-ring: #efe9de;
+  --oren-ring: #2dd4bf;
+  --oren-screen: #0b0a09;
+  --oren-eyes: #dafff9;
 }
 
 
@@ -175,6 +183,7 @@ html {
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
+  letter-spacing: -0.01em;
 }
 
 /* Apparition douce des messages et cartes (DESIGN.md : 150-250 ms) */
@@ -253,21 +262,15 @@ h1, h2, h3, h4 {
   }
 }
 
-/* Geste signature de la charte : ombre pleine décalée, sans flou */
-.shadow-hard {
-  box-shadow: 4px 4px 0 var(--ink);
-}
+/* Ancien geste « ombre pleine décalée » : remplacé par une ombre douce et
+   discrète (classes gardées le temps du nettoyage des composants). */
+.shadow-hard,
 .shadow-hard-lg {
-  box-shadow: 8px 8px 0 var(--ink);
+  box-shadow: 0 1px 2px rgb(31 27 22 / 0.06);
 }
 .hover-press {
-  transition: transform 150ms ease, box-shadow 150ms ease;
-}
-.hover-press:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hover-press:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 var(--ink);
+  transform: scale(0.98);
 }

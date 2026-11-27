@@ -68,7 +68,7 @@ export function TeamManager({
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {t.team.title}
         </h1>
         <p className="mt-1 text-xs sm:text-sm text-muted-foreground">{t.team.description}</p>
@@ -82,10 +82,10 @@ export function TeamManager({
       )}
 
       {/* Liste des membres actuels */}
-      <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
+      <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
         <div className="flex items-center gap-2.5 border-b border-border/60 pb-4">
-          <Users className="h-5 w-5 text-brand" />
-          <h2 className="font-heading text-lg font-bold text-foreground">
+          <Users className="h-5 w-5 text-muted-foreground" />
+          <h2 className="font-heading text-lg font-semibold text-foreground">
             {t.team.membersTitle}
           </h2>
         </div>
@@ -97,11 +97,11 @@ export function TeamManager({
             {members.map((member) => (
               <li key={member.id} className="flex items-center justify-between gap-3 py-3.5">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-secondary font-bold text-xs text-foreground">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-secondary font-semibold text-xs text-foreground">
                     {(member.display_name ?? member.user_id).charAt(0).toUpperCase()}
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-foreground">
+                    <p className="text-sm font-semibold text-foreground">
                       {member.display_name ?? member.user_id.slice(0, 8)}
                       {member.user_id === currentUserId && (
                         <span className="text-xs font-normal text-muted-foreground"> ({t.team.you})</span>
@@ -114,8 +114,8 @@ export function TeamManager({
                   variant={member.role === "owner" ? "default" : "secondary"}
                   className={
                     member.role === "owner"
-                      ? "bg-brand text-white text-[10px] font-bold"
-                      : "text-[10px] text-muted-foreground"
+                      ? "bg-brand text-white text-[11px] font-semibold"
+                      : "text-[11px] text-muted-foreground"
                   }
                 >
                   {member.role === "owner" ? t.team.roleOwner : t.team.roleStaff}
@@ -128,11 +128,11 @@ export function TeamManager({
 
       {/* Formulaire d'invitation */}
       {canInvite && (
-        <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
+        <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
           <div className="flex items-center gap-2.5 border-b border-border/60 pb-4">
-            <UserPlus className="h-5 w-5 text-brand" />
+            <UserPlus className="h-5 w-5 text-muted-foreground" />
             <div>
-              <h2 className="font-heading text-lg font-bold text-foreground">
+              <h2 className="font-heading text-lg font-semibold text-foreground">
                 {t.team.inviteTitle}
               </h2>
               <p className="text-xs text-muted-foreground">{t.team.inviteBody}</p>
@@ -142,7 +142,7 @@ export function TeamManager({
           <form onSubmit={submit} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="invite-email" className="text-xs font-semibold uppercase text-muted-foreground">
+                <Label htmlFor="invite-email" className="text-xs font-semibold text-muted-foreground">
                   {t.team.emailLabel}
                 </Label>
                 <Input
@@ -157,7 +157,7 @@ export function TeamManager({
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="invite-name" className="text-xs font-semibold uppercase text-muted-foreground">
+                <Label htmlFor="invite-name" className="text-xs font-semibold text-muted-foreground">
                   {t.team.nameLabel}
                 </Label>
                 <Input
@@ -173,7 +173,7 @@ export function TeamManager({
             <Button
               type="submit"
               disabled={busy}
-              className="h-10 rounded-xl bg-brand px-6 text-xs font-bold text-white shadow-md shadow-brand/20 hover:bg-brand-strong"
+              className="h-10 rounded-xl bg-primary px-6 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
             >
               {busy ? t.common.loading : t.team.inviteSubmit}
             </Button>

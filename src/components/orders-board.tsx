@@ -212,14 +212,14 @@ export function OrdersBoard({
   return (
     <div className="space-y-6">
       {/* Barre supérieure du tableau */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-border/60 bg-card/60 p-5 backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/60 p-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">
+            <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
               {t.orders.title}
             </h1>
             {newCount > 0 && (
-              <span className="flex items-center gap-1.5 rounded-full bg-primary px-3 py-0.5 text-xs font-bold text-primary-foreground shadow-xs animate-pulse">
+              <span className="flex items-center gap-1.5 rounded-full bg-primary px-3 py-0.5 text-xs font-semibold text-primary-foreground shadow-xs animate-pulse">
                 <span>{newCount}</span>
                 <span>{t.board.newBadge}</span>
               </span>
@@ -276,14 +276,14 @@ export function OrdersBoard({
       )}
 
       {orders.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-border/80 bg-card/30 p-12 text-center space-y-4">
+        <div className="rounded-2xl border border-dashed border-border/80 bg-card/30 p-12 text-center space-y-4">
           <p className="text-sm font-medium text-muted-foreground">{t.orders.empty}</p>
           {slug && (
             <div className="pt-2">
               <Link
                 href={`/${slug}`}
                 target="_blank"
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-xs font-bold text-primary-foreground shadow-xs hover:opacity-90 active:scale-95 transition-all"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-xs hover:opacity-90 active:scale-[0.98] transition-colors"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>{t.ownerHome.viewPublic}</span>
@@ -299,14 +299,14 @@ export function OrdersBoard({
               <section
                 key={column.id}
                 aria-label={t.board.columns[column.id]}
-                className="flex flex-col space-y-3 rounded-3xl border border-border/60 bg-secondary/20 p-3.5 backdrop-blur-xs"
+                className="flex flex-col space-y-3 rounded-2xl border border-border/60 bg-secondary/20 p-3.5"
               >
                 {/* En-tête de colonne */}
                 <div className="flex items-center justify-between px-1">
-                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
+                  <h2 className="text-xs font-semibold text-muted-foreground">
                     {t.board.columns[column.id]}
                   </h2>
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-secondary text-[11px] font-bold text-foreground">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-secondary text-[11px] font-semibold text-foreground">
                     {columnOrders.length}
                   </span>
                 </div>
@@ -338,7 +338,7 @@ export function OrdersBoard({
                       return (
                         <li key={order.id}>
                           <div
-                            className={`rounded-2xl border bg-card p-4 shadow-xs transition-all hover:shadow-md ${
+                            className={`rounded-2xl border bg-card p-4 shadow-xs transition-colors hover: ${
                               isNew
                                 ? "border-primary ring-2 ring-primary/20"
                                 : "border-border/70"
@@ -346,7 +346,7 @@ export function OrdersBoard({
                           >
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <p className="font-extrabold text-base text-primary">
+                                <p className="font-semibold text-base text-primary">
                                   {formatFcfa(order.total_fcfa)}
                                 </p>
                                 <p className="text-xs text-muted-foreground pt-0.5">
@@ -358,8 +358,8 @@ export function OrdersBoard({
                                 variant={isNew ? "default" : "secondary"}
                                 className={
                                   isNew
-                                    ? "bg-primary text-primary-foreground text-[10px] font-bold"
-                                    : "text-[10px] text-muted-foreground"
+                                    ? "bg-primary text-primary-foreground text-[11px] font-semibold"
+                                    : "text-[11px] text-muted-foreground"
                                 }
                               >
                                 {t.orders.status[order.status] ?? order.status}
@@ -408,7 +408,7 @@ export function OrdersBoard({
                                       key={next}
                                       type="button"
                                       size="sm"
-                                      className={`h-8 rounded-xl text-xs font-bold transition-all ${
+                                      className={`h-8 rounded-xl text-xs font-semibold transition-colors ${
                                         isAccept
                                           ? "bg-primary text-primary-foreground hover:opacity-90 shadow-xs"
                                           : isCancel

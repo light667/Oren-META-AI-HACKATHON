@@ -55,9 +55,9 @@ export function OnboardingForm({ initial, invitedBusiness }: Props) {
 
   if (invitedBusiness) {
     return (
-      <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 shadow-xl shadow-black/5 backdrop-blur-md">
+      <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 shadow-black/5">
         <div className="mb-6 space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">{t.onboarding.invitedTitle}</h1>
+          <h1 className="text-2xl font-medium tracking-tight text-foreground">{t.onboarding.invitedTitle}</h1>
           <p className="text-sm text-muted-foreground leading-relaxed">{t.onboarding.invitedBody}</p>
         </div>
         <form onSubmit={submit} className="space-y-4">
@@ -69,7 +69,7 @@ export function OnboardingForm({ initial, invitedBusiness }: Props) {
           )}
           <Button
             type="submit"
-            className="h-11 w-full rounded-xl bg-brand font-semibold text-white shadow-md shadow-brand/20 hover:bg-brand-strong active:scale-95 transition-all"
+            className="h-11 w-full rounded-xl bg-primary font-semibold text-primary-foreground hover:bg-primary/90 active:scale-[0.98] transition-colors"
             disabled={busy}
           >
             {busy ? t.common.loading : t.onboarding.invitedSubmit}
@@ -80,15 +80,15 @@ export function OnboardingForm({ initial, invitedBusiness }: Props) {
   }
 
   return (
-    <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 shadow-xl shadow-black/5 backdrop-blur-md">
+    <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 shadow-black/5">
       <div className="mb-6 space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">{t.onboarding.title}</h1>
+        <h1 className="text-2xl font-medium tracking-tight text-foreground">{t.onboarding.title}</h1>
         <p className="text-sm text-muted-foreground leading-relaxed">{t.onboarding.body}</p>
       </div>
 
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="businessName" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <Label htmlFor="businessName" className="text-[13px] font-medium text-muted-foreground">
             {t.auth.businessNameLabel}
           </Label>
           <Input
@@ -96,12 +96,12 @@ export function OnboardingForm({ initial, invitedBusiness }: Props) {
             required
             value={form.businessName}
             onChange={set("businessName")}
-            className="h-11 rounded-xl border-border/80 focus-visible:ring-brand"
+            className="h-11 rounded-lg border-border/80 focus-visible:ring-brand"
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="slug" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <Label htmlFor="slug" className="text-[13px] font-medium text-muted-foreground">
             {t.auth.slugLabel}
           </Label>
           <div className="relative flex items-center">
@@ -111,14 +111,14 @@ export function OnboardingForm({ initial, invitedBusiness }: Props) {
               required
               value={form.slug}
               onChange={(e) => setForm((p) => ({ ...p, slug: e.target.value.toLowerCase() }))}
-              className="h-11 rounded-xl pl-16 border-border/80 focus-visible:ring-brand"
+              className="h-11 rounded-lg pl-16 border-border/80 focus-visible:ring-brand"
             />
           </div>
           <p className="text-xs text-muted-foreground">{t.auth.slugHelp}</p>
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="phone" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <Label htmlFor="phone" className="text-[13px] font-medium text-muted-foreground">
             {t.auth.phoneLabel}
           </Label>
           <Input
@@ -127,7 +127,7 @@ export function OnboardingForm({ initial, invitedBusiness }: Props) {
             required
             value={form.phone}
             onChange={set("phone")}
-            className="h-11 rounded-xl border-border/80 focus-visible:ring-brand"
+            className="h-11 rounded-lg border-border/80 focus-visible:ring-brand"
           />
         </div>
 
@@ -140,12 +140,12 @@ export function OnboardingForm({ initial, invitedBusiness }: Props) {
 
         <Button
           type="submit"
-          className="h-11 w-full rounded-xl bg-brand font-semibold text-white shadow-md shadow-brand/20 hover:bg-brand-strong active:scale-95 transition-all"
+          className="h-11 w-full rounded-xl bg-primary font-semibold text-primary-foreground hover:bg-primary/90 active:scale-[0.98] transition-colors"
           disabled={busy}
         >
           {busy ? (
             <span className="flex items-center gap-2">
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
               <span>{t.common.loading}</span>
             </span>
           ) : (

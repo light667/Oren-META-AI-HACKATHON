@@ -33,7 +33,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   if (isDark === null) {
     return (
       <div
-        className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/60 bg-secondary/50 text-muted-foreground ${className}`}
+        className={`inline-flex h-9 w-9 items-center justify-center rounded-lg ${className}`}
       />
     );
   }
@@ -44,12 +44,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       aria-label={isDark ? t.app.themeToLight : t.app.themeToDark}
       title={isDark ? t.app.themeToLight : t.app.themeToDark}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/60 bg-secondary/60 text-foreground transition-all duration-200 hover:border-brand/50 hover:bg-secondary hover:text-brand active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 ${className}`}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 ${className}`}
     >
       {isDark ? (
-        <Sun className="h-4 w-4 transition-transform duration-300 hover:rotate-45" />
+        <Sun className="h-4 w-4" />
       ) : (
-        <Moon className="h-4 w-4 transition-transform duration-300 hover:-rotate-12" />
+        <Moon className="h-4 w-4" />
       )}
     </button>
   );

@@ -145,7 +145,7 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
       {/* En-tête */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             {t.menu.title}
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-muted-foreground">{t.menu.description}</p>
@@ -155,7 +155,7 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
           <Button
             type="button"
             onClick={openCreate}
-            className="h-10 rounded-xl bg-brand px-4 font-bold text-white shadow-md shadow-brand/20 hover:bg-brand-strong active:scale-95 transition-all"
+            className="h-10 rounded-xl bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90 active:scale-[0.98] transition-colors"
           >
             <Plus className="mr-1.5 h-4 w-4" />
             {t.menu.addItem}
@@ -184,7 +184,7 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`h-8 shrink-0 rounded-full px-3.5 text-xs font-semibold transition-all ${
+              className={`h-8 shrink-0 rounded-full px-3.5 text-xs font-semibold transition-colors ${
                 activeCategory === cat
                   ? "bg-brand text-white shadow-xs"
                   : "bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
@@ -198,7 +198,7 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
 
       {/* Grille des plats */}
       {items.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-border/80 bg-card/30 p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-border/80 bg-card/30 p-12 text-center">
           <UtensilsCrossed className="mx-auto h-8 w-8 text-muted-foreground/50 mb-3" />
           <p className="text-sm font-medium text-muted-foreground">{t.menu.empty}</p>
         </div>
@@ -207,23 +207,23 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
           {filteredItems.map((item) => (
             <li key={item.id}>
               <div
-                className={`flex h-full flex-col justify-between rounded-2xl border bg-card p-4 shadow-xs transition-all duration-200 hover:shadow-md ${
+                className={`flex h-full flex-col justify-between rounded-2xl border bg-card p-4 shadow-xs transition-colors duration-200 hover: ${
                   item.available ? "border-border/80" : "border-border/40 opacity-60"
                 }`}
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 font-heading text-base font-bold text-brand">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 font-heading text-base font-semibold text-brand">
                       {item.name.charAt(0).toUpperCase()}
                     </span>
-                    <p className="font-extrabold text-base text-brand">
+                    <p className="font-semibold text-base text-brand">
                       {formatFcfa(item.price_fcfa)}
                     </p>
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-sm text-foreground truncate">{item.name}</h3>
-                    <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                    <h3 className="font-semibold text-sm text-foreground truncate">{item.name}</h3>
+                    <p className="text-[11px] font-semibold text-muted-foreground">
                       {item.category}
                     </p>
                     {item.description && (
@@ -271,16 +271,16 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
 
       {/* Dialogue d'ajout / modification de plat */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="rounded-3xl sm:max-w-md border-border/80">
+        <DialogContent className="rounded-2xl sm:max-w-md border-border/80">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold">
+            <DialogTitle className="text-xl font-semibold">
               {editingId ? t.menu.editItem : t.menu.addItem}
             </DialogTitle>
           </DialogHeader>
 
           <form onSubmit={submit} className="space-y-4 pt-2">
             <div className="space-y-1.5">
-              <Label htmlFor="dish-name" className="text-xs font-semibold uppercase text-muted-foreground">
+              <Label htmlFor="dish-name" className="text-xs font-semibold text-muted-foreground">
                 {t.menu.nameLabel}
               </Label>
               <Input
@@ -295,7 +295,7 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="dish-cat" className="text-xs font-semibold uppercase text-muted-foreground">
+                <Label htmlFor="dish-cat" className="text-xs font-semibold text-muted-foreground">
                   {t.menu.categoryLabel}
                 </Label>
                 <Input
@@ -308,7 +308,7 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="dish-price" className="text-xs font-semibold uppercase text-muted-foreground">
+                <Label htmlFor="dish-price" className="text-xs font-semibold text-muted-foreground">
                   {t.menu.priceLabel}
                 </Label>
                 <Input
@@ -318,13 +318,13 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
                   placeholder={t.menu.pricePlaceholder}
                   value={draft.price}
                   onChange={set("price")}
-                  className="h-10 rounded-xl font-bold text-brand"
+                  className="h-10 rounded-xl font-semibold text-brand"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="dish-desc" className="text-xs font-semibold uppercase text-muted-foreground">
+              <Label htmlFor="dish-desc" className="text-xs font-semibold text-muted-foreground">
                 {t.menu.descriptionLabel}
               </Label>
               <Textarea
@@ -367,7 +367,7 @@ export function MenuManager({ items, canEdit }: { items: MenuItemData[]; canEdit
               <Button
                 type="submit"
                 disabled={busy}
-                className="rounded-xl bg-brand text-xs font-bold text-white hover:bg-brand-strong"
+                className="rounded-xl bg-primary text-xs font-semibold text-primary-foreground hover:bg-primary/90"
               >
                 {busy ? t.common.saving : t.common.save}
               </Button>

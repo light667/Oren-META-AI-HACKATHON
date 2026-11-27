@@ -122,18 +122,18 @@ export function ConversationThread({
   }
 
   return (
-    <div className="flex h-[calc(100dvh-120px)] flex-col rounded-3xl border border-border/70 bg-card overflow-hidden shadow-xs">
+    <div className="flex h-[calc(100dvh-120px)] flex-col rounded-2xl border border-border/70 bg-card overflow-hidden shadow-xs">
       {/* En-tête de conversation */}
-      <div className="flex items-center justify-between border-b border-border/60 bg-secondary/30 px-5 py-3.5 backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-border/60 bg-secondary/30 px-5 py-3.5">
         <div className="flex items-center gap-3">
           <Link
             href="/app/conversations"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/70 text-muted-foreground hover:bg-secondary hover:text-foreground transition-all"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/70 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <h2 className="text-sm font-bold text-foreground">
+            <h2 className="text-sm font-semibold text-foreground">
               Conversation #{conversationId.slice(0, 8)}
             </h2>
             <p className="text-[11px] text-muted-foreground">
@@ -152,7 +152,7 @@ export function ConversationThread({
             size="sm"
             onClick={resume}
             disabled={busy}
-            className="h-8 rounded-xl bg-brand px-3 text-xs font-bold text-white hover:bg-brand-strong"
+            className="h-8 rounded-xl bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
           >
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
             {t.conversations.resumeAssistant}
@@ -183,8 +183,8 @@ export function ConversationThread({
               key={message.id}
               className={`flex flex-col ${isHuman ? "items-end" : "items-start"}`}
             >
-              <div className="mb-1 flex items-center gap-1.5 text-[10px] text-muted-foreground px-1">
-                {isAssistant && <Bot className="h-3 w-3 text-brand" />}
+              <div className="mb-1 flex items-center gap-1.5 text-[11px] text-muted-foreground px-1">
+                {isAssistant && <Bot className="h-3 w-3 text-muted-foreground" />}
                 {isHuman && <User className="h-3 w-3 text-primary" />}
                 <span className="font-semibold">
                   {isHuman
@@ -236,7 +236,7 @@ export function ConversationThread({
           <Button
             type="submit"
             disabled={busy || !draft.trim()}
-            className="h-10 rounded-xl bg-brand px-4 font-bold text-white hover:bg-brand-strong"
+            className="h-10 rounded-xl bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90"
           >
             <Send className="h-4 w-4" />
           </Button>

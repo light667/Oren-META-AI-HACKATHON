@@ -172,7 +172,7 @@ export function SetupWizard({ slug }: { slug: string }) {
     <div className="space-y-8">
       {/* En-tête */}
       <div className="space-y-2">
-        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {t.setup.title}
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-2xl">
@@ -185,7 +185,7 @@ export function SetupWizard({ slug }: { slug: string }) {
         {stepList.map((step, i) => (
           <li
             key={step}
-            className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
               published || i === 0
                 ? "bg-brand text-white shadow-xs"
                 : "bg-secondary text-muted-foreground"
@@ -205,17 +205,17 @@ export function SetupWizard({ slug }: { slug: string }) {
 
       {/* Bannière de succès après publication */}
       {published && (
-        <div className="rounded-3xl border border-brand/40 bg-brand/10 p-6 sm:p-8 space-y-4">
+        <div className="rounded-2xl border border-brand/40 bg-brand/10 p-6 sm:p-8 space-y-4">
           <div className="flex items-center gap-2 text-brand">
             <CheckCircle2 className="h-6 w-6" />
-            <h2 className="font-heading text-xl font-bold">Félicitations ! Votre restaurant est en ligne.</h2>
+            <h2 className="font-heading text-xl font-semibold">Félicitations ! Votre restaurant est en ligne.</h2>
           </div>
           <p className="text-xs sm:text-sm text-muted-foreground">{t.setup.published}</p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href={`/${slug}`}
               target="_blank"
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-brand px-4 text-xs font-bold text-white shadow-md shadow-brand/20 hover:bg-brand-strong"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span>{t.setup.tryAssistant}</span>
@@ -237,13 +237,13 @@ export function SetupWizard({ slug }: { slug: string }) {
       )}
 
       {/* Étape 1 : Photo du Menu */}
-      <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
+      <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
         <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-foreground">
             <Camera className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-heading text-lg font-bold text-foreground">
+            <h2 className="font-heading text-lg font-semibold text-foreground">
               {t.setup.photoTitle}
             </h2>
             <p className="text-xs text-muted-foreground">{t.setup.photoHelp}</p>
@@ -252,7 +252,7 @@ export function SetupWizard({ slug }: { slug: string }) {
 
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="cursor-pointer inline-flex h-12 items-center gap-2.5 rounded-2xl border-2 border-dashed border-border/80 bg-secondary/40 px-5 text-sm font-semibold text-foreground hover:bg-secondary hover:border-primary/60 transition-all active:scale-95 shadow-xs">
+            <label className="cursor-pointer inline-flex h-12 items-center gap-2.5 rounded-2xl border-2 border-dashed border-border/80 bg-secondary/40 px-5 text-sm font-semibold text-foreground hover:bg-secondary hover:border-foreground/20 transition-colors active:scale-[0.98] shadow-xs">
               <Camera className="h-4 w-4 text-primary" />
               <span>{t.setup.photoButton}</span>
               <input
@@ -269,11 +269,11 @@ export function SetupWizard({ slug }: { slug: string }) {
                 type="button"
                 onClick={analyzePhoto}
                 disabled={busy !== null}
-                className="h-12 rounded-2xl bg-primary px-6 text-sm font-bold text-primary-foreground shadow-md shadow-primary/20 hover:opacity-90 active:scale-95 transition-all"
+                className="h-12 rounded-2xl bg-primary px-6 text-sm font-semibold text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-colors"
               >
                 {busy === "photo" ? (
                   <span className="flex items-center gap-2">
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                     <span>{t.setup.photoAnalyzing}</span>
                   </span>
                 ) : (
@@ -287,7 +287,7 @@ export function SetupWizard({ slug }: { slug: string }) {
                 type="button"
                 variant="outline"
                 onClick={analyzePhoto}
-                className="h-12 rounded-2xl border-destructive text-destructive hover:bg-destructive/10 px-4 text-xs font-bold"
+                className="h-12 rounded-2xl border-destructive text-destructive hover:bg-destructive/10 px-4 text-xs font-semibold"
               >
                 <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
                 <span>{t.setup.retry}</span>
@@ -314,13 +314,13 @@ export function SetupWizard({ slug }: { slug: string }) {
       </div>
 
       {/* Étape 2 : Message vocal */}
-      <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
+      <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
         <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-foreground">
             <Mic className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-heading text-lg font-bold text-foreground">
+            <h2 className="font-heading text-lg font-semibold text-foreground">
               {t.setup.voiceTitle}
             </h2>
             <p className="text-xs text-muted-foreground">{t.setup.voiceHelp}</p>
@@ -338,7 +338,7 @@ export function SetupWizard({ slug }: { slug: string }) {
 
           {transcript && (
             <div className="space-y-1.5 rounded-2xl bg-secondary/40 p-4 border border-border/60">
-              <Label className="text-xs font-bold uppercase text-muted-foreground">
+              <Label className="text-xs font-semibold text-muted-foreground">
                 {t.setup.transcriptLabel}
               </Label>
               <p className="text-xs sm:text-sm text-foreground italic leading-relaxed">
@@ -351,13 +351,13 @@ export function SetupWizard({ slug }: { slug: string }) {
 
       {/* Questions de clarification interactives */}
       {currentQuestion && (
-        <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
+        <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
           <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-foreground">
               <HelpCircle className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-heading text-lg font-bold text-foreground">
+              <h2 className="font-heading text-lg font-semibold text-foreground">
                 {t.setup.interviewTitle}
               </h2>
               <p className="text-xs text-muted-foreground">{t.setup.interviewHelp}</p>
@@ -365,7 +365,7 @@ export function SetupWizard({ slug }: { slug: string }) {
           </div>
 
           <div className="space-y-3">
-            <p className="text-sm font-bold text-foreground">{t.setup.questions[currentQuestion]}</p>
+            <p className="text-sm font-semibold text-foreground">{t.setup.questions[currentQuestion]}</p>
             <div className="flex gap-2">
               <Input
                 value={answers[currentQuestion] ?? ""}
@@ -378,7 +378,7 @@ export function SetupWizard({ slug }: { slug: string }) {
                 type="button"
                 onClick={sendAnswer}
                 disabled={busy !== null}
-                className="h-10 rounded-xl bg-brand text-xs font-bold text-white hover:bg-brand-strong"
+                className="h-10 rounded-xl bg-primary text-xs font-semibold text-primary-foreground hover:bg-primary/90"
               >
                 {busy === "interview" ? t.setup.analyzing : t.setup.answerSend}
               </Button>
@@ -388,13 +388,13 @@ export function SetupWizard({ slug }: { slug: string }) {
       )}
 
       {/* Étape 3 : Tableau de révision avant publication */}
-      <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-6 shadow-xs">
+      <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-6 shadow-xs">
         <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-foreground">
             <CheckCircle2 className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-heading text-lg font-bold text-foreground">
+            <h2 className="font-heading text-lg font-semibold text-foreground">
               {t.setup.reviewTitle}
             </h2>
             <p className="text-xs text-muted-foreground">{t.setup.reviewHelp}</p>
@@ -408,7 +408,7 @@ export function SetupWizard({ slug }: { slug: string }) {
         {/* Plats extraits */}
         {draft.items.length > 0 && (
           <div className="space-y-3">
-            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-muted-foreground">
+            <h3 className="font-heading text-sm font-semibold text-muted-foreground">
               Plats du menu ({draft.items.length})
             </h3>
 
@@ -416,7 +416,7 @@ export function SetupWizard({ slug }: { slug: string }) {
               {draft.items.map((item, index) => (
                 <div
                   key={index}
-                  className={`rounded-2xl border p-4 space-y-3 transition-all ${
+                  className={`rounded-2xl border p-4 space-y-3 transition-colors ${
                     item.uncertain
                       ? "border-amber-500/60 bg-amber-500/5 ring-1 ring-amber-500/20"
                       : "border-border/70 bg-card"
@@ -428,10 +428,10 @@ export function SetupWizard({ slug }: { slug: string }) {
                       onChange={(e) => updateItem(index, { name: e.target.value })}
                       placeholder="Nom du plat"
                       maxLength={120}
-                      className="h-9 font-bold text-sm"
+                      className="h-9 font-semibold text-sm"
                     />
                     {item.uncertain && (
-                      <span className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-600 dark:text-amber-400 shrink-0">
+                      <span className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400 shrink-0">
                         <AlertTriangle className="h-3 w-3" />
                         {t.setup.uncertainBadge}
                       </span>
@@ -457,7 +457,7 @@ export function SetupWizard({ slug }: { slug: string }) {
                           uncertain: digits ? item.uncertain && item.confidence < 0.75 : true,
                         });
                       }}
-                      className="h-9 text-xs font-bold text-brand"
+                      className="h-9 text-xs font-semibold text-brand"
                     />
                   </div>
 
@@ -510,7 +510,7 @@ export function SetupWizard({ slug }: { slug: string }) {
             type="button"
             onClick={publish}
             disabled={busy !== null || published || draft.items.length === 0}
-            className="h-12 w-full sm:w-auto rounded-xl bg-brand px-8 text-sm font-bold text-white shadow-lg shadow-brand/20 hover:bg-brand-strong active:scale-95 transition-all"
+            className="h-12 w-full sm:w-auto rounded-xl bg-primary px-8 text-sm font-semibold text-primary-foreground shadow-lg hover:bg-primary/90 active:scale-[0.98] transition-colors"
           >
             {busy === "publish" ? t.setup.analyzing : t.setup.publish}
           </Button>

@@ -69,7 +69,7 @@ export function BusinessQr({ slug, businessName }: { slug: string; businessName:
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl no-underline">
+        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl no-underline">
           {t.qr.title}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">{t.qr.body}</p>
@@ -78,10 +78,10 @@ export function BusinessQr({ slug, businessName }: { slug: string; businessName:
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Chevalet / Panneau de comptoir */}
         <div className="lg:col-span-5 flex justify-center">
-          <div className="relative w-full max-w-xs overflow-hidden rounded-3xl border border-border/80 bg-card p-6 text-center text-foreground shadow-2xl">
+          <div className="relative w-full max-w-xs overflow-hidden rounded-2xl border border-border/80 bg-card p-6 text-center text-foreground shadow-lg">
             <div className="flex items-center justify-center gap-2 pb-4">
-              <LogoMark className="h-6 w-6 text-brand" />
-              <span className="font-heading text-base font-extrabold tracking-tight text-foreground no-underline">
+              <LogoMark colored className="h-6 w-6" />
+              <span className="font-heading text-base font-semibold tracking-tight text-foreground no-underline">
                 Oren
               </span>
             </div>
@@ -96,14 +96,14 @@ export function BusinessQr({ slug, businessName }: { slug: string; businessName:
                 />
               ) : (
                 <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                  <QrCode className="h-8 w-8 animate-pulse text-primary" />
+                  <QrCode className="h-8 w-8 text-muted-foreground" />
                   <span className="text-xs">{t.qr.generating}</span>
                 </div>
               )}
             </div>
 
             <div className="pt-2">
-              <h3 className="font-heading text-lg font-bold text-foreground truncate no-underline">
+              <h3 className="font-heading text-lg font-semibold text-foreground truncate no-underline">
                 {businessName}
               </h3>
               <p className="text-xs text-muted-foreground pt-0.5">Scannez pour voir le menu et commander</p>
@@ -113,10 +113,10 @@ export function BusinessQr({ slug, businessName }: { slug: string; businessName:
 
         {/* Détails & Boutons d'export */}
         <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
-          <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
+          <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-5 shadow-xs">
             {/* Champ Lien public avec copie rapide */}
             <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <label className="text-xs font-semibold text-muted-foreground">
                 {t.qr.linkLabel}
               </label>
               <div className="flex items-center gap-2 rounded-2xl border border-border/80 bg-secondary/30 p-2">
@@ -126,7 +126,7 @@ export function BusinessQr({ slug, businessName }: { slug: string; businessName:
                 <button
                   type="button"
                   onClick={copyLink}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-background px-3 text-xs font-bold text-foreground border border-border/80 shadow-xs hover:bg-secondary active:scale-95 transition-all"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-background px-3 text-xs font-semibold text-foreground border border-border/80 shadow-xs hover:bg-secondary active:scale-[0.98] transition-colors"
                 >
                   {copied ? (
                     <>
@@ -149,7 +149,7 @@ export function BusinessQr({ slug, businessName }: { slug: string; businessName:
                 type="button"
                 onClick={downloadQr}
                 disabled={!dataUrl}
-                className="h-11 rounded-xl bg-primary px-5 text-xs font-bold text-primary-foreground shadow-md shadow-primary/20 hover:opacity-90 active:scale-95 transition-all"
+                className="h-11 rounded-xl bg-primary px-5 text-xs font-semibold text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-colors"
               >
                 <Download className="mr-2 h-4 w-4" />
                 <span>{t.qr.download}</span>
@@ -158,7 +158,7 @@ export function BusinessQr({ slug, businessName }: { slug: string; businessName:
               <Link
                 href={`/${slug}`}
                 target="_blank"
-                className="inline-flex h-11 items-center gap-2 rounded-xl border border-border/80 bg-card px-5 text-xs font-semibold text-foreground hover:bg-secondary active:scale-95 transition-all"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-border/80 bg-card px-5 text-xs font-semibold text-foreground hover:bg-secondary active:scale-[0.98] transition-colors"
               >
                 <ExternalLink className="h-4 w-4 text-muted-foreground" />
                 <span>{t.ownerHome.viewPublic}</span>

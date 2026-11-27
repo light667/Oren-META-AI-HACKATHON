@@ -1,35 +1,36 @@
 import Link from "next/link";
-import { Logo } from "@/components/logo";
+import { LogoMark } from "@/components/logo";
 import { LanguageToggle } from "@/components/language-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { fr } from "@/i18n/fr";
 
 const YEAR = new Date().getFullYear();
 
-/** Cadre commun des pages connexion, inscription et bienvenue. */
+/**
+ * Cadre commun des pages connexion, inscription et bienvenue, aligné sur la
+ * vitrine : papier, Oren en logo, langue et thème en haut, une seule carte.
+ */
 export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative isolate flex min-h-dvh flex-col bg-background text-foreground">
-      <div
-        className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] [mask-image:radial-gradient(60%_60%_at_50%_0%,#000_20%,transparent_75%)]"
-        aria-hidden
-      />
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6 sm:py-6">
-        <Link href="/" aria-label={fr.nav.home} className="transition-opacity hover:opacity-80">
-          <Logo
-            markClassName="h-7 w-7 text-brand"
-            wordmarkClassName="text-xl font-extrabold tracking-tight text-foreground"
-          />
+    <div className="flex min-h-dvh flex-col bg-background text-foreground">
+      <header className="flex h-14 items-center justify-between border-b border-border px-4 sm:px-6">
+        <Link
+          href="/"
+          aria-label={fr.nav.home}
+          className="inline-flex items-center gap-2 text-[17px] font-medium tracking-tight"
+        >
+          <LogoMark colored className="h-7 w-7" />
+          <span>{fr.app.title}</span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <LanguageToggle />
           <ThemeToggle />
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-8">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-10">
         {children}
       </main>
-      <footer className="px-4 py-6 text-center text-xs text-muted-foreground">
+      <footer className="px-4 py-6 text-center text-[13px] text-muted-foreground">
         © {YEAR} {fr.app.title} · {fr.app.tagline}
       </footer>
     </div>

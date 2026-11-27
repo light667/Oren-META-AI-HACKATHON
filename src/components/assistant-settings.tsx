@@ -81,14 +81,14 @@ export function AssistantSettings({
   }
 
   return (
-    <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-6 shadow-xs">
+    <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 space-y-6 shadow-xs">
       <div className="flex items-start justify-between gap-4 border-b border-border/60 pb-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-foreground">
             <Bot className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-heading text-lg font-bold text-foreground">
+            <h2 className="font-heading text-lg font-semibold text-foreground">
               {t.settings.assistantTitle}
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -98,13 +98,13 @@ export function AssistantSettings({
         </div>
 
         <span
-          className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
+          className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
             enabled
               ? "bg-brand/15 text-brand"
               : "bg-destructive/15 text-destructive"
           }`}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${enabled ? "bg-brand animate-pulse" : "bg-destructive"}`} />
+          <span className={`h-1.5 w-1.5 rounded-full ${enabled ? "bg-brand" : "bg-destructive"}`} />
           <span>{enabled ? "Actif" : "Coupé"}</span>
         </span>
       </div>
@@ -139,7 +139,7 @@ export function AssistantSettings({
       {canEdit && (
         <form onSubmit={saveDelay} className="space-y-3 pt-2 border-t border-border/50">
           <div className="space-y-1.5">
-            <Label htmlFor="alert-delay" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <Label htmlFor="alert-delay" className="text-xs font-semibold text-muted-foreground">
               {t.settings.alertDelayLabel}
             </Label>
             <div className="flex max-w-xs gap-2">
@@ -155,7 +155,7 @@ export function AssistantSettings({
               <Button
                 type="submit"
                 disabled={busy}
-                className="h-10 rounded-xl bg-brand text-xs font-bold text-white hover:bg-brand-strong"
+                className="h-10 rounded-xl bg-primary text-xs font-semibold text-primary-foreground hover:bg-primary/90"
               >
                 {busy ? t.common.saving : t.common.save}
               </Button>
@@ -173,9 +173,9 @@ export function AssistantSettings({
 
       {/* Confirmation de coupure */}
       <Dialog open={confirmCut} onOpenChange={setConfirmCut}>
-        <DialogContent className="rounded-3xl border-border/80">
+        <DialogContent className="rounded-2xl border-border/80">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold">{t.settings.cutConfirmTitle}</DialogTitle>
+            <DialogTitle className="text-lg font-semibold">{t.settings.cutConfirmTitle}</DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground leading-relaxed pt-1">
               {t.settings.cutConfirmBody}
             </DialogDescription>
@@ -196,7 +196,7 @@ export function AssistantSettings({
                 setConfirmCut(false);
                 void toggle(false);
               }}
-              className="rounded-xl text-xs font-bold"
+              className="rounded-xl text-xs font-semibold"
             >
               {t.settings.cutConfirmOk}
             </Button>

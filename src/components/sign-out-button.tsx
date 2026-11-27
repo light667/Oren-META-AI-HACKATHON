@@ -29,7 +29,7 @@ export function SignOutButton() {
       variant="ghost"
       size="sm"
       onClick={signOut}
-      className="h-8 w-full justify-start rounded-xl text-xs font-semibold text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+      className="h-9 w-full justify-start rounded-lg px-3 text-sm font-normal text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
     >
       <LogOut className="mr-2 h-3.5 w-3.5" />
       <span>{t.auth.signOut}</span>
