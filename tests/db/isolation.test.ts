@@ -325,7 +325,7 @@ describe("rôles", () => {
   it("anon (public) n'a aucun accès direct à aucune table", async () => {
     for (const table of ALL_TABLES) {
       await asAnon(db, async () => {
-        await expect(db.query(`select id from ${table} limit 1`)).rejects.toThrow(
+        await expect(db.query(`select 1 from ${table} limit 1`)).rejects.toThrow(
           /permission denied/i,
         );
       });

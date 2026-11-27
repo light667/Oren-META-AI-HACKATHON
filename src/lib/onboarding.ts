@@ -1,4 +1,5 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { grantTrialCredits } from "@/billing/credits";
 import { fr } from "@/i18n/fr";
 import type { z } from "zod";
 import type { onboardingSchema } from "@/lib/validation";
@@ -61,6 +62,13 @@ export async function createBusinessForUser(
   }
 
   await admin.from("business_info").insert({ business_id: business.id });
+  // Crédit d'essai : une seule fois par e-mail vérifié (forme canonique).
+  // Un échec ici ne bloque pas la création : le solde reste simplement à 0.
+  await grantTrialCredits(admin, {
+    email: user.email,
+    userId: user.id,
+    businessId: business.id as string,
+  }).catch(() => false);
   return { ok: true, businessId: business.id as string, role: "owner" };
 }
 

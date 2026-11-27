@@ -3,6 +3,8 @@ import { fr } from "@/i18n/fr";
 import { jsonError, requireOwner } from "@/lib/api";
 import { extractInfoFromTranscript } from "@/lib/import/extract";
 import { createLlmProvider } from "@/providers/llm";
+import { withCredits } from "@/billing/credits";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const instant = false;
 export const maxDuration = 120;
@@ -26,14 +28,18 @@ export async function POST(request: Request) {
   const llm = createLlmProvider();
   try {
     const data = new Uint8Array(await file.arrayBuffer());
-    const transcription = await llm.transcribe({
-      data,
-      filename: file.name || "voix.wav",
-      mimeType: file.type || "audio/wav",
-      languageBias: ["French"],
+    const paid = await withCredits(createAdminClient(), auth.ctx.businessId, "voice_import", async () => {
+      const transcription = await llm.transcribe({
+        data,
+        filename: file.name || "voix.wav",
+        mimeType: file.type || "audio/wav",
+        languageBias: ["French"],
+      });
+      const extracted = await extractInfoFromTranscript(llm, transcription.text);
+      return { transcript: transcription.text, ...extracted };
     });
-    const extracted = await extractInfoFromTranscript(llm, transcription.text);
-    return NextResponse.json({ transcript: transcription.text, ...extracted });
+    if (!paid) return jsonError(402, fr.billing.exhausted);
+    return NextResponse.json(paid.value);
   } catch {
     return jsonError(502, fr.common.error);
   }

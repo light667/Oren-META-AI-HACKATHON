@@ -41,6 +41,11 @@ insert into public.menu_items (business_id, name, description, price_fcfa, categ
   ('d0000000-0000-4000-8000-000000000001', 'Jus de gingembre', 'Boisson maison 50 cl', 500, 'boissons', true)
 on conflict do nothing;
 
+-- Démo publique : crédits illimités (jamais débitée), voir migration 20261127000100_credits.sql.
+insert into public.credit_wallets (business_id, balance, unlimited)
+values ('d0000000-0000-4000-8000-000000000001', 0, true)
+on conflict (business_id) do update set unlimited = true;
+
 -- Patron de démonstration : créer l'utilisateur dans Supabase Auth
 -- (dashboard ou `supabase auth`), puis lier ici en remplaçant l'UUID :
 -- insert into public.staff (user_id, business_id, role, display_name)

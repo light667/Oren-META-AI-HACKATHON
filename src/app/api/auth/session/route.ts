@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { isDisposableEmail } from "@/billing/email-identity";
 import { fr } from "@/i18n/fr";
 import { jsonError } from "@/lib/api";
 import { createSessionTokenHash, linkFirebaseIdentity } from "@/lib/auth-bridge";
@@ -37,6 +38,15 @@ export async function POST(request: Request) {
   if (!identity.emailVerified) {
     return NextResponse.json(
       { error: fr.auth.verifyPending, code: "email_not_verified" },
+      { status: 403 },
+    );
+  }
+
+  // Adresse jetable : refusée côté serveur aussi (le formulaire la refuse
+  // déjà, mais un compte Firebase peut être créé sans passer par lui).
+  if (isDisposableEmail(identity.email)) {
+    return NextResponse.json(
+      { error: fr.billing.disposableEmail, code: "disposable_email" },
       { status: 403 },
     );
   }

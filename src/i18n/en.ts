@@ -509,6 +509,16 @@ export const en = {
     footerContact: "Message us on WhatsApp",
     copyright: "All rights reserved.",
   },
+  billing: {
+    exhausted: "Your credits are used up. Top up to continue.",
+    balanceLabel: "Credits",
+    unlimited: "Unlimited",
+    lowBanner: "You have {n} credits left. Soon your agent will not be able to reply.",
+    emptyBanner: "Credits used up: your agent no longer replies, your customers' messages come straight to you.",
+    topUpSoon: "Online top-up is coming very soon.",
+    contactToTopUp: "Message us to top up",
+    disposableEmail: "Temporary email addresses are not accepted. Please use your usual address.",
+  },
   ownerHome: {
     title: "Welcome back",
     subtitle: "Here is your assistant status. Complete onboarding to begin receiving orders.",
@@ -545,6 +555,8 @@ export const en = {
     generating: "Generating QR code…",
   },
   assistant: {
+    noCreditsReply:
+      "Thank you for your message. The business will reply to you directly very soon.",
     systemIntro: "You are the assistant for {business}. You answer customers courteously.",
     systemRules: [],
     contextMenuTitle: "Menu:",

@@ -182,4 +182,17 @@ export interface AssistantStore {
   consumeConfirmationToken(tokenId: string): Promise<boolean>;
 
   logAudit(entry: AuditEntry): Promise<void>;
+
+  /**
+   * Débite des crédits (fonction SQL credit_debit) : atomique, jamais sous
+   * zéro, idempotent par référence. ok = false si le solde est insuffisant.
+   */
+  debitCredits(
+    businessId: string,
+    amount: number,
+    activity: string,
+    reference: string,
+  ): Promise<{ ok: boolean; balance: number }>;
+  /** Rend les crédits d'une activité qui a échoué (idempotent par référence). */
+  refundCredits(businessId: string, amount: number, reference: string): Promise<void>;
 }

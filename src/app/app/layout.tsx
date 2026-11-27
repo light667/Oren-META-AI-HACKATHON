@@ -6,6 +6,7 @@ import { SignOutButton } from "@/components/sign-out-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import { DesktopAppNav, MobileBottomNav } from "@/components/app-nav";
+import { CreditBanner, CreditChip, loadWallet } from "@/components/credit-balance";
 import { fr } from "@/i18n/fr";
 import { getStaffContext } from "@/lib/server-context";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
@@ -25,6 +26,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!ctx) redirect("/bienvenue");
 
   const isOwner = ctx.role === "owner";
+  const wallet = await loadWallet(ctx.businessId);
 
   return (
     <div className="flex min-h-full flex-1 bg-background text-foreground antialiased">
@@ -46,6 +48,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               <p className="truncate text-xs font-bold leading-tight text-foreground">{ctx.business.name}</p>
               <p className="text-[10px] text-muted-foreground">{fr.shell.mySpace}</p>
             </div>
+            <CreditChip wallet={wallet} />
           </div>
         </div>
 
@@ -101,11 +104,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </div>
           <div className="mt-2 flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-brand" />
-            <p className="truncate text-xs font-bold text-foreground">{ctx.business.name}</p>
+            <p className="min-w-0 flex-1 truncate text-xs font-bold text-foreground">{ctx.business.name}</p>
+            <CreditChip wallet={wallet} />
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">
+          <CreditBanner wallet={wallet} />
+          {children}
+        </main>
       </div>
 
       {/* Barre de navigation mobile du bas */}

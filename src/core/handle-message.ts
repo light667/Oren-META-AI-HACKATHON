@@ -1,5 +1,6 @@
 import { fr } from "@/i18n/fr";
 import { toPlainText } from "./plain-text";
+import { CREDIT_COSTS } from "@/billing/pricing";
 import type {
   ChatMessage,
   LlmProvider,
@@ -140,18 +141,16 @@ async function run(
   }
 
   const session = await store.getOrCreateSession(businessId, sessionId);
-  let conversation: ConversationRecord | null =
-    await store.getOpenConversation(session.id, safeChannel);
-  if (!conversation) {
-    conversation = await store.createConversation({
+  const conversation: ConversationRecord =
+    (await store.getOpenConversation(session.id, safeChannel)) ??
+    (await store.createConversation({
       businessId,
       sessionId: session.id,
       customerId: session.customerId,
       channel: safeChannel,
-    });
-  }
+    }));
 
-  await store.addMessage({
+  const customerMessage = await store.addMessage({
     businessId,
     conversationId: conversation.id,
     senderRole: "customer",
@@ -195,137 +194,177 @@ async function run(
     };
   }
 
-  const [menuItems, info, zones, history] = await Promise.all([
-    store.listMenuItems(businessId),
-    store.getBusinessInfo(businessId),
-    store.listDeliveryZones(businessId),
-    store.listMessages(conversation.id, HISTORY_LIMIT),
-  ]);
-
-  const menuText = menuItems
-    .map(
-      (i) =>
-        `- id=${i.id} | ${sanitizeInline(i.name)} | ${sanitizeInline(i.category)} | ${i.priceFcfa} ${fr.common.currency}${i.available ? "" : ` (${fr.assistant.contextUnavailable})`}${i.description ? ` | ${sanitizeInline(i.description)}` : ""}`,
-    )
-    .join("\n");
-  const infoText = info
-    ? [
-        info.address ? `Adresse : ${sanitizeInline(info.address)}` : null,
-        Object.keys(info.openingHours).length
-          ? `Horaires : ${Object.entries(info.openingHours).map(([d, h]) => `${sanitizeInline(d)} ${sanitizeInline(h)}`).join(", ")}`
-          : null,
-        info.rules ? `Règles : ${sanitizeInline(info.rules)}` : null,
-        info.freeText ? sanitizeInline(info.freeText) : null,
-      ]
-        .filter(Boolean)
-        .join("\n")
-    : "";
-  const zonesText = zones
-    .filter((z) => z.isActive)
-    .map((z) => `- ${sanitizeInline(z.neighborhood)} : ${z.feeFcfa} ${fr.common.currency}`)
-    .join("\n");
-
-  // Seuls les outils des capacités activées sont exposés au modèle.
-  const exposedTools = toolsForCapabilities(business.enabledCapabilities);
-  const toolByName = new Map(exposedTools.map((t) => [t.name, t]));
-  void getCapability;
-
-  const messages: ChatMessage[] = [
-    {
-      role: "system",
-      content: buildSystemPrompt({
-        businessName: business.name,
-        menuText,
-        infoText,
-        zonesText,
-      }),
-    },
-    ...history
-      .filter((m) => m.id)
-      .map((m): ChatMessage => ({
-        // Les traces stockées (résultats d'outils, résumés de passage à
-        // un humain) sont des données produites côté assistant : jamais
-        // rejouées avec le rôle système, qui reste réservé à la
-        // consigne construite par le code ci-dessus.
-        role: m.senderRole === "customer" ? "user" : "assistant",
-        content: m.content,
-      })),
-  ];
-
-  const toolCtx: ToolContext = { store, business, session, conversation };
-  let handedToHuman = false;
-  let pendingConfirmation: PendingConfirmation | null = null;
-  let finalText: string | null = null;
-
-  for (let step = 0; step < MAX_TOOL_STEPS; step += 1) {
-    const result = await llm.chat(messages, {
-      tools: exposedTools.map(toToolDefinition),
+  // Crédits : une réponse de l'agent est débitée AVANT l'appel au modèle
+  // (le solde ne peut pas être dépassé). Plus de crédits : le client n'est
+  // pas laissé sans réponse, la conversation passe au commerçant.
+  const creditCost = CREDIT_COSTS.chat_reply;
+  const creditReference = `chat_reply:${customerMessage.id}`;
+  const debit = await store.debitCredits(businessId, creditCost, "chat_reply", creditReference);
+  if (!debit.ok) {
+    await store.updateConversation(conversation.id, {
+      status: "a_reprendre",
+      assistantPaused: true,
     });
-
-    if (result.toolCalls.length === 0) {
-      finalText = result.content?.trim() ? result.content : fr.assistant.unknownReply;
-      break;
-    }
-
-    messages.push({
-      role: "assistant",
-      content: result.content ?? "",
-      toolCalls: result.toolCalls,
+    await store.logAudit({
+      businessId,
+      actorType: "system",
+      actorId: sessionId,
+      toolName: null,
+      action: "credits_exhausted",
+      input: { activity: "chat_reply", cost: creditCost },
+      output: { ok: false, balance: debit.balance, handedToHuman: true },
     });
-
-    for (const call of result.toolCalls) {
-      const { output, isHandoff } = await executeToolCall({
-        call,
-        toolByName,
-        toolCtx,
-        store,
-        businessId,
-        sessionId,
-      });
-      if (isHandoff) handedToHuman = true;
-      if (
-        call.name === "prepare_order" &&
-        output.ok === true &&
-        typeof output.confirmationToken === "string" &&
-        typeof output.orderId === "string"
-      ) {
-        pendingConfirmation = {
-          orderId: output.orderId,
-          token: output.confirmationToken,
-          summary: typeof output.summary === "string" ? output.summary : "",
-          subtotalFcfa: Number(output.subtotalFcfa ?? 0),
-          deliveryFeeFcfa: Number(output.deliveryFeeFcfa ?? 0),
-          totalFcfa: Number(output.totalFcfa ?? 0),
-        };
-      }
-      messages.push({
-        role: "tool",
-        toolCallId: call.id,
-        content: JSON.stringify(output),
-      });
-      // Trace persistée : au tour suivant, le modèle retrouve par exemple
-      // le jeton de confirmation émis par prepare_order.
-      await store.addMessage({
-        businessId,
-        conversationId: conversation.id,
-        senderRole: "system",
-        content: `[outil ${call.name}] ${JSON.stringify(output)}`,
-      });
-    }
+    return {
+      text: fr.assistant.noCreditsReply,
+      handedToHuman: true,
+      conversationId: conversation.id,
+      businessId,
+      pendingConfirmation: null,
+    };
   }
 
-  if (finalText === null) finalText = fr.assistant.tooManySteps;
-  // Affichage brut côté client (web, puis SMS/WhatsApp) : jamais de Markdown.
-  finalText = toPlainText(finalText) || fr.assistant.unknownReply;
+  // Une fonction fléchée (pas une déclaration) : TypeScript garde ainsi
+  // business et conversation non nuls à l'intérieur.
+  const answerWithModel = async (): Promise<AssistantReply> => {
+    const [menuItems, info, zones, history] = await Promise.all([
+      store.listMenuItems(businessId),
+      store.getBusinessInfo(businessId),
+      store.listDeliveryZones(businessId),
+      store.listMessages(conversation.id, HISTORY_LIMIT),
+    ]);
 
-  await store.addMessage({
-    businessId,
-    conversationId: conversation.id,
-    senderRole: "assistant",
-    content: finalText,
-  });
+    const menuText = menuItems
+      .map(
+        (i) =>
+          `- id=${i.id} | ${sanitizeInline(i.name)} | ${sanitizeInline(i.category)} | ${i.priceFcfa} ${fr.common.currency}${i.available ? "" : ` (${fr.assistant.contextUnavailable})`}${i.description ? ` | ${sanitizeInline(i.description)}` : ""}`,
+      )
+      .join("\n");
+    const infoText = info
+      ? [
+          info.address ? `Adresse : ${sanitizeInline(info.address)}` : null,
+          Object.keys(info.openingHours).length
+            ? `Horaires : ${Object.entries(info.openingHours).map(([d, h]) => `${sanitizeInline(d)} ${sanitizeInline(h)}`).join(", ")}`
+            : null,
+          info.rules ? `Règles : ${sanitizeInline(info.rules)}` : null,
+          info.freeText ? sanitizeInline(info.freeText) : null,
+        ]
+          .filter(Boolean)
+          .join("\n")
+      : "";
+    const zonesText = zones
+      .filter((z) => z.isActive)
+      .map((z) => `- ${sanitizeInline(z.neighborhood)} : ${z.feeFcfa} ${fr.common.currency}`)
+      .join("\n");
 
-  return { text: finalText, handedToHuman, conversationId: conversation.id, businessId, pendingConfirmation };
+    // Seuls les outils des capacités activées sont exposés au modèle.
+    const exposedTools = toolsForCapabilities(business.enabledCapabilities);
+    const toolByName = new Map(exposedTools.map((t) => [t.name, t]));
+    void getCapability;
+
+    const messages: ChatMessage[] = [
+      {
+        role: "system",
+        content: buildSystemPrompt({
+          businessName: business.name,
+          menuText,
+          infoText,
+          zonesText,
+        }),
+      },
+      ...history
+        .filter((m) => m.id)
+        .map((m): ChatMessage => ({
+          // Les traces stockées (résultats d'outils, résumés de passage à
+          // un humain) sont des données produites côté assistant : jamais
+          // rejouées avec le rôle système, qui reste réservé à la
+          // consigne construite par le code ci-dessus.
+          role: m.senderRole === "customer" ? "user" : "assistant",
+          content: m.content,
+        })),
+    ];
+
+    const toolCtx: ToolContext = { store, business, session, conversation };
+    let handedToHuman = false;
+    let pendingConfirmation: PendingConfirmation | null = null;
+    let finalText: string | null = null;
+
+    for (let step = 0; step < MAX_TOOL_STEPS; step += 1) {
+      const result = await llm.chat(messages, {
+        tools: exposedTools.map(toToolDefinition),
+      });
+
+      if (result.toolCalls.length === 0) {
+        finalText = result.content?.trim() ? result.content : fr.assistant.unknownReply;
+        break;
+      }
+
+      messages.push({
+        role: "assistant",
+        content: result.content ?? "",
+        toolCalls: result.toolCalls,
+      });
+
+      for (const call of result.toolCalls) {
+        const { output, isHandoff } = await executeToolCall({
+          call,
+          toolByName,
+          toolCtx,
+          store,
+          businessId,
+          sessionId,
+        });
+        if (isHandoff) handedToHuman = true;
+        if (
+          call.name === "prepare_order" &&
+          output.ok === true &&
+          typeof output.confirmationToken === "string" &&
+          typeof output.orderId === "string"
+        ) {
+          pendingConfirmation = {
+            orderId: output.orderId,
+            token: output.confirmationToken,
+            summary: typeof output.summary === "string" ? output.summary : "",
+            subtotalFcfa: Number(output.subtotalFcfa ?? 0),
+            deliveryFeeFcfa: Number(output.deliveryFeeFcfa ?? 0),
+            totalFcfa: Number(output.totalFcfa ?? 0),
+          };
+        }
+        messages.push({
+          role: "tool",
+          toolCallId: call.id,
+          content: JSON.stringify(output),
+        });
+        // Trace persistée : au tour suivant, le modèle retrouve par exemple
+        // le jeton de confirmation émis par prepare_order.
+        await store.addMessage({
+          businessId,
+          conversationId: conversation.id,
+          senderRole: "system",
+          content: `[outil ${call.name}] ${JSON.stringify(output)}`,
+        });
+      }
+    }
+
+    if (finalText === null) finalText = fr.assistant.tooManySteps;
+    // Affichage brut côté client (web, puis SMS/WhatsApp) : jamais de Markdown.
+    finalText = toPlainText(finalText) || fr.assistant.unknownReply;
+
+    await store.addMessage({
+      businessId,
+      conversationId: conversation.id,
+      senderRole: "assistant",
+      content: finalText,
+    });
+
+    return { text: finalText, handedToHuman, conversationId: conversation.id, businessId, pendingConfirmation };
+  };
+
+  try {
+    return await answerWithModel();
+  } catch (error) {
+    await store.refundCredits(businessId, creditCost, creditReference).catch(() => {});
+    throw error;
+  }
 }
 
 async function executeToolCall(input: {

@@ -504,4 +504,31 @@ export class SupabaseAssistantStore implements AssistantStore {
       output: entry.output,
     });
   }
+
+  async debitCredits(
+    businessId: string,
+    amount: number,
+    activity: string,
+    reference: string,
+  ): Promise<{ ok: boolean; balance: number }> {
+    const { data, error } = await this.db.rpc("credit_debit", {
+      p_business_id: businessId,
+      p_amount: amount,
+      p_activity: activity,
+      p_reference: reference,
+    });
+    if (error) throw new Error(`credit_debit: ${error.message}`);
+    const row = (Array.isArray(data) ? data[0] : data) as { ok?: boolean; balance?: number } | null;
+    return { ok: row?.ok === true, balance: Number(row?.balance ?? 0) };
+  }
+
+  async refundCredits(businessId: string, amount: number, reference: string): Promise<void> {
+    const { error } = await this.db.rpc("credit_grant", {
+      p_business_id: businessId,
+      p_amount: amount,
+      p_kind: "refund",
+      p_reference: reference,
+    });
+    if (error) throw new Error(`credit_grant: ${error.message}`);
+  }
 }

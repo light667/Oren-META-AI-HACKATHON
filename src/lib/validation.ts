@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { fr } from "@/i18n/fr";
 import "@/lib/zod-fr";
+import { isDisposableEmail } from "@/billing/email-identity";
 
 export { validationMessage } from "@/lib/zod-fr";
 
@@ -59,7 +60,8 @@ export const signupSchema = z.object({
   businessType: z.enum(["restaurant"]),
   slug: slugSchema,
   phone: phoneSchema,
-  email: emailSchema,
+  // Une adresse jetable ne sert qu'à multiplier les essais gratuits.
+  email: emailSchema.refine((email) => !isDisposableEmail(email), fr.billing.disposableEmail),
 });
 
 export const onboardingSchema = signupSchema.omit({ email: true });

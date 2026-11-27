@@ -522,6 +522,16 @@ export const fr = {
     footerContact: "Nous écrire sur WhatsApp",
     copyright: "Tous droits réservés.",
   },
+  billing: {
+    exhausted: "Vos crédits sont épuisés. Rechargez pour continuer.",
+    balanceLabel: "Crédits",
+    unlimited: "Illimité",
+    lowBanner: "Il vous reste {n} crédits. Bientôt, votre agent ne pourra plus répondre.",
+    emptyBanner: "Crédits épuisés : votre agent ne répond plus, les messages de vos clients vous arrivent directement.",
+    topUpSoon: "La recharge en ligne arrive très bientôt.",
+    contactToTopUp: "Nous écrire pour recharger",
+    disposableEmail: "Les adresses e-mail temporaires ne sont pas acceptées. Utilisez votre adresse habituelle.",
+  },
   ownerHome: {
     title: "Bonjour",
     subtitle: "Voici où en est votre assistant. Terminez la mise en route pour recevoir vos premières commandes.",
@@ -558,6 +568,8 @@ export const fr = {
     generating: "Génération du QR code…",
   },
   assistant: {
+    noCreditsReply:
+      "Merci pour votre message. Le commerce vous répond directement très bientôt.",
     systemIntro:
       "Tu es l'assistant de {business}. Tu réponds aux clients en français, avec courtoisie.",
     systemRules: [

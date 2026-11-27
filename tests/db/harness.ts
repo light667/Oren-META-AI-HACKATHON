@@ -71,6 +71,10 @@ export const ALL_TABLES = [
   "push_subscriptions",
   // Table d'identité (liaison Firebase → auth.users), service_role seul.
   "auth_identities",
+  // Crédits : portefeuille et registre (lecture staff/owner), essai (service_role seul).
+  "credit_wallets",
+  "credit_ledger",
+  "trial_grants",
 ] as const;
 
 const SUPABASE_SHIM = `

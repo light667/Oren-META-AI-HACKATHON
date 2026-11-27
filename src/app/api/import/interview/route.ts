@@ -3,6 +3,8 @@ import { fr } from "@/i18n/fr";
 import { jsonError, requireOwner } from "@/lib/api";
 import { extractInterviewAnswer } from "@/lib/import/extract";
 import { createLlmProvider } from "@/providers/llm";
+import { withCredits } from "@/billing/credits";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { z } from "zod";
 
 export const instant = false;
@@ -26,12 +28,15 @@ export async function POST(request: Request) {
   if (!parsed.success) return jsonError(400, fr.common.error);
 
   try {
-    const result = await extractInterviewAnswer(
-      createLlmProvider(),
-      fr.setup.questions[parsed.data.questionId],
-      parsed.data.answer,
+    const paid = await withCredits(createAdminClient(), auth.ctx.businessId, "setup_interview", () =>
+      extractInterviewAnswer(
+        createLlmProvider(),
+        fr.setup.questions[parsed.data.questionId],
+        parsed.data.answer,
+      ),
     );
-    return NextResponse.json(result);
+    if (!paid) return jsonError(402, fr.billing.exhausted);
+    return NextResponse.json(paid.value);
   } catch {
     return jsonError(502, fr.common.error);
   }

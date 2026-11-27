@@ -3,6 +3,8 @@ import { fr } from "@/i18n/fr";
 import { jsonError, requireOwner } from "@/lib/api";
 import { extractMenuFromImage } from "@/lib/import/extract";
 import { createLlmProvider } from "@/providers/llm";
+import { withCredits } from "@/billing/credits";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { z } from "zod";
 import { MAX_IMAGE_DATA_URL_LENGTH } from "@/lib/image";
 import { validationMessage } from "@/lib/validation";
@@ -30,8 +32,11 @@ export async function POST(request: Request) {
   if (!parsed.success) return jsonError(400, validationMessage(parsed.error));
 
   try {
-    const result = await extractMenuFromImage(createLlmProvider(), parsed.data.image);
-    return NextResponse.json(result);
+    const paid = await withCredits(createAdminClient(), auth.ctx.businessId, "photo_import", () =>
+      extractMenuFromImage(createLlmProvider(), parsed.data.image),
+    );
+    if (!paid) return jsonError(402, fr.billing.exhausted);
+    return NextResponse.json(paid.value);
   } catch {
     return jsonError(502, fr.common.error);
   }

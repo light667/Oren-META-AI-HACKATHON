@@ -25,6 +25,9 @@ export class FakeStore implements AssistantStore {
   orders = new Map<string, OrderRecord>();
   tokens = new Map<string, ConfirmationTokenRecord>();
   audit: AuditEntry[] = [];
+  /** Soldes de crédits par entreprise (absent = solde large, pour les tests du cœur). */
+  credits = new Map<string, number>();
+  creditMoves: { businessId: string; delta: number; reference: string }[] = [];
   private seq = 0;
   private readonly clockBase = Date.now();
 
@@ -285,5 +288,27 @@ export class FakeStore implements AssistantStore {
 
   async logAudit(entry: AuditEntry): Promise<void> {
     this.audit.push(entry);
+  }
+
+  async debitCredits(
+    businessId: string,
+    amount: number,
+    _activity: string,
+    reference: string,
+  ): Promise<{ ok: boolean; balance: number }> {
+    const balance = this.credits.get(businessId) ?? 1_000_000;
+    if (this.creditMoves.some((m) => m.reference === reference && m.delta < 0)) {
+      return { ok: true, balance };
+    }
+    if (balance < amount) return { ok: false, balance };
+    this.credits.set(businessId, balance - amount);
+    this.creditMoves.push({ businessId, delta: -amount, reference });
+    return { ok: true, balance: balance - amount };
+  }
+
+  async refundCredits(businessId: string, amount: number, reference: string): Promise<void> {
+    if (this.creditMoves.some((m) => m.reference === reference && m.delta > 0)) return;
+    this.credits.set(businessId, (this.credits.get(businessId) ?? 1_000_000) + amount);
+    this.creditMoves.push({ businessId, delta: amount, reference });
   }
 }
