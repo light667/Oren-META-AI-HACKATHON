@@ -18,12 +18,42 @@ function Wordmark() {
   return (
     <>
       <LogoMark colored className="h-7 w-7" />
-      <span>{t.app.title}</span>
+      <span className="ln-wordmark">{t.app.title}</span>
     </>
   );
 }
 
-/** En-tête de la vitrine : le nom, deux liens discrets, un seul bouton. */
+/** FR | EN : la langue active est marquée. */
+function LanguageSwitch() {
+  const { t, locale, setLocale } = useI18n();
+  return (
+    <span className="ln-switch" role="group" aria-label={t.landing.languageLabel}>
+      <button
+        type="button"
+        className="ln-toggle"
+        aria-pressed={locale === "fr"}
+        onClick={() => setLocale("fr")}
+        title="Français"
+      >
+        FR
+      </button>
+      <button
+        type="button"
+        className="ln-toggle"
+        aria-pressed={locale === "en"}
+        onClick={() => setLocale("en")}
+        title="English"
+      >
+        EN
+      </button>
+    </span>
+  );
+}
+
+/**
+ * En-tête fixe de la vitrine : le nom, deux liens discrets, la langue et
+ * le thème (toujours visibles, même sur téléphone), un seul bouton.
+ */
 export function PublicHeader() {
   const { t } = useI18n();
 
@@ -39,6 +69,10 @@ export function PublicHeader() {
         <Link className="ln-link ln-hide-sm" href="/connexion">
           {t.landing.loginLink}
         </Link>
+        <span className="ln-settings">
+          <LanguageSwitch />
+          <ThemeButton />
+        </span>
         <Link className="ln-pill" href="/inscription">
           {t.landing.createAgent}
         </Link>
@@ -80,9 +114,9 @@ function ThemeButton() {
   );
 }
 
-/** Pied de page de la vitrine : une ligne, les réglages de langue et de thème. */
+/** Pied de page de la vitrine : une ligne. */
 export function PublicFooter() {
-  const { t, locale, setLocale } = useI18n();
+  const { t } = useI18n();
 
   return (
     <footer className="ln-foot">
@@ -109,27 +143,6 @@ export function PublicFooter() {
             {t.landing.footerContact}
           </a>
         )}
-        <span className="inline-flex items-center" role="group" aria-label={t.landing.languageLabel}>
-          <button
-            type="button"
-            className="ln-toggle"
-            aria-pressed={locale === "fr"}
-            onClick={() => setLocale("fr")}
-            title="Français"
-          >
-            FR
-          </button>
-          <button
-            type="button"
-            className="ln-toggle"
-            aria-pressed={locale === "en"}
-            onClick={() => setLocale("en")}
-            title="English"
-          >
-            EN
-          </button>
-        </span>
-        <ThemeButton />
       </div>
     </footer>
   );

@@ -153,6 +153,27 @@
   gap: clamp(16px, 2.4vw, 32px);
 }
 
+.ln-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ln-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--l-rule);
+  border-radius: 10px;
+}
+.ln-switch .ln-toggle {
+  min-width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+.ln-switch .ln-toggle[aria-pressed="true"] {
+  background: var(--l-raised);
+}
+
 .ln-link {
   color: var(--l-fg-soft);
   font-size: 14px;
@@ -528,9 +549,15 @@
     top: 38%;
     left: 50%;
   }
+  .ln-nav {
+    gap: 8px;
+  }
+  .ln-settings {
+    gap: 0;
+  }
   .ln-chrome .ln-pill {
     height: 36px;
-    padding: 0 16px;
+    padding: 0 14px;
     font-size: 13px;
   }
   /* Oren au centre, le texte en bas sur fond papier */
@@ -556,6 +583,16 @@
   }
   .ln-cta {
     margin-top: 20px;
+  }
+}
+
+/* Très petits téléphones : le visage d'Oren suffit, le nom laisse la place aux réglages. */
+@media (max-width: 380px) {
+  .ln-wordmark {
+    display: none;
+  }
+  .ln-switch .ln-toggle {
+    min-width: 28px;
   }
 }
 
