@@ -39,6 +39,6 @@ export const config = {
   matcher: [
     "/app/:path*",
     "/bienvenue",
-    "/api/((?!chat|cron|auth/session).*)",
+    "/api/((?!chat|cron|auth/session|billing/webhook).*)",
   ],
 };

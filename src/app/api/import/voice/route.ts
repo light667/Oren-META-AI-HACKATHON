@@ -1,3 +1,4 @@
+import { hasProAccess } from "@/billing/checkout";
 import { NextResponse } from "next/server";
 import { fr } from "@/i18n/fr";
 import { jsonError, requireOwner } from "@/lib/api";
@@ -18,6 +19,9 @@ export const maxDuration = 120;
 export async function POST(request: Request) {
   const auth = await requireOwner();
   if ("response" in auth) return auth.response;
+  if (!(await hasProAccess(createAdminClient(), auth.ctx.businessId))) {
+    return jsonError(402, fr.billing.proRequired);
+  }
 
   const form = await request.formData().catch(() => null);
   const file = form?.get("audio");

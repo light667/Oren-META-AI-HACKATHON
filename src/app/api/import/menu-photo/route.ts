@@ -1,3 +1,4 @@
+import { hasProAccess } from "@/billing/checkout";
 import { NextResponse } from "next/server";
 import { fr } from "@/i18n/fr";
 import { jsonError, requireOwner } from "@/lib/api";
@@ -27,6 +28,9 @@ const bodySchema = z.object({
 export async function POST(request: Request) {
   const auth = await requireOwner();
   if ("response" in auth) return auth.response;
+  if (!(await hasProAccess(createAdminClient(), auth.ctx.businessId))) {
+    return jsonError(402, fr.billing.proRequired);
+  }
   const body: unknown = await request.json().catch(() => null);
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) return jsonError(400, validationMessage(parsed.error));

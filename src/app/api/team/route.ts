@@ -1,3 +1,4 @@
+import { hasProAccess } from "@/billing/checkout";
 import { NextResponse } from "next/server";
 import { fr, productName } from "@/i18n/fr";
 import { ResendEmailNotificationProvider } from "@/providers/notification";
@@ -30,6 +31,9 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await requireOwner();
   if ("response" in auth) return auth.response;
+  if (!(await hasProAccess(createAdminClient(), auth.ctx.businessId))) {
+    return jsonError(402, fr.billing.proRequired);
+  }
   const body: unknown = await request.json().catch(() => null);
   const parsed = inviteSchema.safeParse(body);
   if (!parsed.success) {

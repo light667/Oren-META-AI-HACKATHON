@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ClipboardList,
+  Coins,
   Home,
   Link2,
   Menu as MenuIcon,
@@ -40,6 +41,7 @@ export function DesktopAppNav({ isOwner }: Props) {
     ...(isOwner ? [{ href: "/app/equipe", label: t.nav.team, icon: Users }] : []),
     ...(isOwner ? [{ href: "/app/mise-en-route", label: t.nav.setup, icon: Rocket }] : []),
     { href: "/app/lien", label: t.nav.linkQr, icon: Link2 },
+    ...(isOwner ? [{ href: "/app/credits", label: t.nav.credits, icon: Coins }] : []),
   ];
 
   return (
@@ -87,6 +89,7 @@ export function MobileBottomNav({ isOwner }: Props) {
     ...(isOwner ? [{ href: "/app/equipe", label: t.nav.team, icon: Users }] : []),
     ...(isOwner ? [{ href: "/app/mise-en-route", label: t.nav.setup, icon: Rocket }] : []),
     { href: "/app/lien", label: t.nav.linkQr, icon: Link2 },
+    ...(isOwner ? [{ href: "/app/credits", label: t.nav.credits, icon: Coins }] : []),
   ];
   const moreActive = moreLinks.some((l) => pathname.startsWith(l.href));
   const tab = (active: boolean) =>

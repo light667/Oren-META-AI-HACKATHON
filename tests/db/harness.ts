@@ -75,6 +75,9 @@ export const ALL_TABLES = [
   "credit_wallets",
   "credit_ledger",
   "trial_grants",
+  // Paiements GeniusPay et forfait Pro : lecture patron / staff, écriture serveur.
+  "billing_payments",
+  "business_plans",
 ] as const;
 
 const SUPABASE_SHIM = `

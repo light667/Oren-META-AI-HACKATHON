@@ -1,11 +1,9 @@
+import Link from "next/link";
 import { Coins } from "lucide-react";
 import { getWallet, type WalletState } from "@/billing/credits";
 import { balanceLevel } from "@/billing/pricing";
 import { fr } from "@/i18n/fr";
 import { createClient } from "@/lib/supabase/server";
-
-// Numéro WhatsApp de contact (chiffres, format wa.me). Absent : lien masqué.
-const CONTACT_WHATSAPP = (process.env.NEXT_PUBLIC_CONTACT_WHATSAPP ?? "").replace(/\D/g, "");
 
 /** Solde lu avec la session du membre (RLS : son entreprise seulement). */
 export async function loadWallet(businessId: string): Promise<WalletState> {
@@ -23,14 +21,15 @@ export function CreditChip({ wallet }: { wallet: WalletState }) {
         ? "border-warning/40 text-warning"
         : "border-border/60 text-muted-foreground";
   return (
-    <span
-      className={`inline-flex h-7 items-center gap-1.5 rounded-lg border px-2 text-xs font-medium tabular-nums ${tone}`}
+    <Link
+      href="/app/credits"
+      className={`inline-flex h-7 items-center gap-1.5 rounded-lg border px-2 text-xs font-medium tabular-nums transition-colors hover:bg-secondary ${tone}`}
       title={fr.billing.balanceLabel}
     >
       <Coins className="h-3.5 w-3.5" aria-hidden />
       <span className="sr-only">{fr.billing.balanceLabel} :</span>
       {wallet.unlimited ? fr.billing.unlimited : wallet.balance}
-    </span>
+    </Link>
   );
 }
 
@@ -47,19 +46,10 @@ export function CreditBanner({ wallet }: { wallet: WalletState }) {
         level === "empty" ? "border-destructive/30 bg-destructive/5" : "border-warning/30 bg-warning/5"
       }`}
     >
-      <p>
-        {text} <span className="text-muted-foreground">{fr.billing.topUpSoon}</span>
-      </p>
-      {CONTACT_WHATSAPP && (
-        <a
-          className="shrink-0 font-medium underline underline-offset-4"
-          href={`https://wa.me/${CONTACT_WHATSAPP}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {fr.billing.contactToTopUp}
-        </a>
-      )}
+      <p>{text}</p>
+      <Link className="shrink-0 font-medium underline underline-offset-4" href="/app/credits">
+        {fr.billing.buyTopUp}
+      </Link>
     </div>
   );
 }

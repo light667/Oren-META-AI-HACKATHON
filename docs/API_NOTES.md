@@ -147,3 +147,12 @@ npm run smoke   # attendu : [a]..[e] OK, bilan 5/5, code de sortie 0
 npm test        # tests unitaires hors réseau
 npm run build   # build de production
 ```
+
+## GeniusPay (paiements des recharges et du forfait Pro) — 2026-11-27
+Source : documentation marchand fournie par le fondateur (« API Marchand GeniusPay »), vérifiée en sandbox.
+- Base : `https://geniuspay.ci/api/v1/merchant` (la doc écrit parfois `http://`, on utilise `https`). Variable `GENIUSPAY_API_BASE_URL` pour changer.
+- Authentification : en-têtes `X-API-Key` et `X-API-Secret`. **Vérifié en sandbox** : `X-API-Key` = clé `sk_sandbox_…` (`GENIUS_SANDBOX_KEY`), `X-API-Secret` = clé `ss_sandbox_…` (`GENIUS_SECRET_KEY`). L'inverse renvoie 401 `INVALID_API_KEY`. La doc publique parle de `pk_`/`sk_` : les noms du tableau de bord diffèrent.
+- `POST /payments` sans `payment_method` renvoie `data.checkout_url` (page GeniusPay où le client choisit Wave, Orange, MTN, carte…). Montant entier en XOF, minimum 200. `external_reference` + en-tête `Idempotency-Key` : rejouer la même référence renvoie le même paiement (vérifié). Référence sandbox au format `SANDBOX_…`, lien valable 24 h.
+- `GET /payments/{reference}` : statut (`pending`, `processing`, `completed`, `failed`, `cancelled`, `refunded`) et montant. **Vérifié** : la réponse ne contient pas `external_reference`, on retrouve donc le paiement par la référence GeniusPay qu'on a enregistrée.
+- Webhooks : en-têtes `X-Webhook-Signature` (HMAC-SHA256 hex de `timestamp + "." + corps brut`) et `X-Webhook-Timestamp`. Un secret `whsec_…` par webhook, affiché une seule fois. Nouvelles tentatives à 1 min, 5 min, 15 min, 1 h, 4 h puis 24 h, à répondre en moins de 10 s.
+- Pays : la doc liste SN, CI, ML et BF pour Wave, Orange et MTN. **Le Togo n'y figure pas** : à confirmer avec GeniusPay (voir QUESTIONS.md).
